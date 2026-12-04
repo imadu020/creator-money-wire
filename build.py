@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""Creator Money Wire — static blog generator. Run: python3 build.py
+Colour: hard purple #8E24AA on pure white — the Wire desk purple.
+Host (planned): creator-money-wire.pages.dev
+EDITORIAL RULES: the Wire desk voice only — no fake author personas, no fake
+earnings claims, no screenshots of anyone's dashboard. Every number on this
+site traces to an official YouTube help or announcement page, named in the
+source box on the page, with a checked-on date. Information only."""
+import json, os
+
+BASE = "https://creator-money-wire.pages.dev"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CHECKED = "4 December 2026"
+PUBDATE = "2026-12-04"
+PUBDATE_HUMAN = "4 December 2026"
+INDEXNOW_KEY = "56109ef3a81dee17b79b2164b8802b81"
+ACCENT = "#8E24AA"
+
+LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
+        '<path d="M8 14 L24 50 L32 28 L40 50 L56 14" stroke="#fff" stroke-width="7" '
+        'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+NAV = [("/", "Home"), ("/category/policy-changes/", "Policy Changes"),
+       ("/category/earnings-maths/", "Earnings Maths"), ("/category/getting-paid/", "Getting Paid"),
+       ("/about/", "About")]
+
+CATEGORIES = {
+    "policy-changes": "Policy Changes",
+    "earnings-maths": "Earnings Maths",
+    "getting-paid": "Getting Paid",
+}
+
+TOOLS = [
+    ("YT Earnings", "Y", "#C62828", "https://yt-earnings.pages.dev/?ref=creator-money-wire", "What a channel this size actually earns — RPM estimates by niche and country"),
+    ("PriceMyDeal", "P", "#6A1B9A", "https://pricemydeal.pages.dev/?ref=creator-money-wire", "Price a brand deal, sponsorship or UGC offer before you say yes"),
+    ("CreatorFlow", "C", "#00897B", "https://creatorflow.pages.dev/?ref=creator-money-wire", "Hooks, titles and scripts for your next upload"),
+    ("SubtitleFlow", "S", "#3949AB", "https://subtitleflow.pages.dev/?ref=creator-money-wire", "Subtitles and captions that keep viewers watching longer"),
+]
+
+SRC_CHANGES = ("YouTube Help — “Changes to the YouTube Partner Program” (support.google.com/youtube/answer/12843009), "
+               "and YouTube’s announcement of 10 August 2026. Read 4 December 2026.")
+SRC_SHORTS = ("YouTube Help — “YouTube Shorts monetization policies” (support.google.com/youtube/answer/12504220), "
+              "and “Changes to the YouTube Partner Program” (answer/12843009). Read 4 December 2026.")
+SRC_EXPANDED = ("YouTube Help — “Overview of the expanded YouTube Partner Program” (support.google.com/youtube/answer/13429240), "
+                "country list read in full, 4 December 2026.")
+SRC_INAUTHENTIC = ("TeamYouTube — “Response to creator questions about YPP policies (July 2025)” (support.google.com/youtube/thread/356734251), "
+                   "and YouTube Help — channel monetization policies. Read 4 December 2026.")
+
+# ---------------------------------------------------------------- posts
+# body is HTML. Every post carries: checked line + source box (added by template).
+POSTS = [
+ dict(slug="ypp-bar-doubles-february-2027",
+      title="1 February 2027: The YPP Bar Doubles — The Full Explainer",
+      category="policy-changes",
+      dek="From 1 February 2027, new applicants for ad and Premium revenue need 1,000 subscribers plus 8,000 watch hours or 20 million Shorts views. Here is exactly what changes, who it touches, and who it does not.",
+      source=SRC_CHANGES,
+      body="""
+<p>On 10 August 2026, YouTube announced the biggest change to the YouTube Partner Program since 2018. From <strong>1 February 2027</strong>, the viewing thresholds a new channel must clear to earn advertising and YouTube Premium revenue <strong>double</strong>. The subscriber requirement does not move. If you are a small creator working towards monetization right now, this date — not some vague “next year” — is the one your plan has to be built around.</p>
+<h2>The new numbers, side by side</h2>
+<p>Until 31 January 2027, a channel applying for ad and Premium revenue sharing needs 1,000 subscribers plus either 4,000 qualified public watch hours in the last 12 months, or 10 million qualified Shorts views in the last 90 days. From 1 February 2027, the same application needs:</p>
+<ul>
+<li><strong>1,000 subscribers</strong> — unchanged.</li>
+<li><strong>8,000 qualified watch hours</strong> in the last 365 days — double the current 4,000, <em>or</em></li>
+<li><strong>20 million qualified Shorts views</strong> in the last 90 days — double the current 10 million.</li>
+</ul>
+<p>It is still one path or the other. You do not need both the hours and the Shorts views, and the hours are counted over a rolling 365 days, not a calendar year. “Qualified” matters: watch time from private, unlisted or deleted videos does not count, and Shorts views must be valid public views.</p>
+<h2>Who this actually hits</h2>
+<p>The doubled bar applies to <strong>new applicants</strong> — channels applying for ad and Premium revenue sharing on or after 1 February 2027. YouTube’s help page is explicit that creators already earning ad and Premium revenue keep their place: existing partners do <strong>not</strong> have to re-qualify against 8,000 hours or 20 million Shorts views. If you are already in, the entry change is not your problem. Two other changes are — the new terms deadline and the Shorts earnings floor, both covered below and in their own Wire posts.</p>
+<p>The practical consequence is a two-tier world for the next few months. A channel that clears 4,000 hours and applies in January 2027 gets reviewed under the old bar. The identical channel applying on 2 February needs twice the watch time. Nothing about the channel changed — only the calendar did. That is why the Wire desk’s advice is blunt: if you are within reach of the current thresholds, treat January 2027 as your application deadline, not February.</p>
+<h2>What does not change</h2>
+<p>Three things stay exactly as they are, and each one is widely misreported:</p>
+<ul>
+<li><strong>Fan funding and Shopping thresholds are unchanged.</strong> YouTube states there are no changes to the eligibility requirements for fan funding, YouTube Creator Partnerships or YouTube Shopping. In countries with the expanded tier, the 500-subscriber route to fan funding survives untouched.</li>
+<li><strong>The review itself is unchanged.</strong> Meeting the numbers still only earns you a review against the channel monetization policies — it has never been a guarantee of acceptance.</li>
+<li><strong>Long-form revenue share is unchanged.</strong> The split on watch-page ads is not part of this announcement.</li>
+</ul>
+<h2>The two changes that reach existing partners</h2>
+<p>First, <strong>every current partner must review and accept the updated terms in YouTube Studio by 31 January 2027</strong>. Miss it, and from 1 February you stop earning from the affected features until you accept — you are not expelled, but the money pauses. We walk through the clicks in <a href="/posts/accept-new-ypp-terms-by-31-january-2027/">our step-by-step post</a>.</p>
+<p>Second, from 1 February 2027, <strong>Shorts earnings get a rolling floor</strong>: to earn from the Shorts Creator Pool and Shorts Premium revenue in a given month, a channel needs at least 10 million qualified Shorts views in the last 90 days. This one applies to everyone in the program, veterans included. Our <a href="/posts/under-10m-shorts-views-2027-plan/">planning post</a> works through what to do if you are under that line.</p>
+<h2>One more thing: the new activity test</h2>
+<p>The same announcement quietly rewrites what counts as an “active” channel. From 1 February 2027, a channel is considered active if it meets <em>any one</em> of: 1,000 qualified watch hours in the past 365 days; 1 million qualified Shorts views in the last 90 days; or uploading 2 long-form videos or 5 Shorts every 90 days. For most working channels this is a low bar — but a channel that monetized once and went silent is exactly who it is aimed at.</p>
+<h2>The Wire desk view</h2>
+<p>Doubling the bar does not change what a view is worth; it changes how long you work unpaid before the first ad dollar. For creators in Pakistan, India and the wider global South — where RPMs are already at the low end — the honest reading is that the runway just got longer, and the maths of whether a niche can pay you back matters more, not less. Run your own numbers with the free <a href="https://yt-earnings.pages.dev/?ref=creator-money-wire" target="_blank" rel="noopener">YT Earnings estimator</a> before you commit another six months to a format. And if you are close to the old thresholds, do not drift: January is the last month the old door is open.</p>
+"""),
+ dict(slug="under-10m-shorts-views-2027-plan",
+      title="Under 10M Shorts Views Every 90 Days? Your 2027 Plan",
+      category="earnings-maths",
+      dek="From February 2027, Shorts only earn from the Creator Pool in months where your channel holds 10 million qualified Shorts views across the last 90 days. If you are under that line, here is the honest plan.",
+      source=SRC_SHORTS,
+      body="""
+<p>Here is the sentence that matters, straight from YouTube’s Shorts monetization policies: starting 1 February 2027, to be eligible to earn a share of Shorts ad revenue from the Creator Pool — and YouTube Premium revenue for Shorts — in a given month, you need at least <strong>10 million qualified Shorts views in the last 90 days</strong>. Not once. Every rolling 90 days, for every month you want Shorts money.</p>
+<h2>What this rule is — and what it is not</h2>
+<p>It is <strong>not</strong> an entry requirement and it is <strong>not</strong> an expulsion rule. Falling under 10 million does not remove you from the YouTube Partner Program, and it does not touch your long-form watch-page ad revenue or long-form Premium revenue at all. What pauses is one income line: Shorts pool payouts for the months in which you are under the floor. Climb back over it, and Shorts earnings resume for the months you qualify. Think of it as a tap that turns off and on with your trailing 90-day view count, not a door that locks behind you.</p>
+<p>Notice, too, that this floor is separate from the new entry bar. A brand-new applicant from February 2027 needs 20 million Shorts views in 90 days to get in through the Shorts path. An existing partner needs “only” 10 million in 90 days to keep Shorts paying. Two different numbers, two different jobs — confusing them is how bad advice spreads.</p>
+<h2>The arithmetic of 10 million in 90 days</h2>
+<p>Ten million views over 90 days is roughly <strong>111,000 views a day, every day</strong> — about 3.33 million a month, sustained. That is not a viral spike; a single 10-million-view week followed by silence fails by week thirteen, because the window rolls. The views that carried you age out day by day, and the floor is tested against what remains. Any plan built on “one big hit” is a plan to earn Shorts money for about one quarter and then stop.</p>
+<p>This is also why the Wire desk will not print the sentence “Shorts pay $X per 1,000 views” as if it were a rate card. Shorts money comes out of a pooled split — see <a href="/posts/shorts-creator-pool-how-the-45-percent-splits/">how the 45% actually splits</a> — so the same 10 million views pay different amounts in different countries and months. What the floor controls is whether you are in the pool at all.</p>
+<h2>A plan for channels under the line</h2>
+<h3>1. Decide whether Shorts money is even your business</h3>
+<p>For most small channels, Shorts pool payouts were always the smallest line in the dashboard — pocket money next to long-form ads, memberships, or a single brand deal. If your Shorts exist to funnel viewers to long-form videos, products or clients, the floor changes almost nothing about your real economics. Price the work that actually pays with <a href="https://pricemydeal.pages.dev/?ref=creator-money-wire" target="_blank" rel="noopener">PriceMyDeal</a> and keep Shorts as marketing, not income.</p>
+<h3>2. If you chase the floor, chase consistency, not spikes</h3>
+<p>A rolling 90-day window rewards a metronome. Three decent Shorts a day that each pull steady views will hold a trailing total far more reliably than one monthly gamble. It also keeps you clear of the channel activity test (5 Shorts every 90 days is the minimum upload route — you will be far past it) and gives the algorithm more surface to learn from.</p>
+<h3>3. Protect the funnel, whatever you choose</h3>
+<p>Every Short should point somewhere you own the economics: a long-form video, a playlist, a product. Related-video links and pinned comments are the plumbing. If Shorts pool money pauses in a weak quarter, the funnel keeps paying.</p>
+<h3>4. Watch the trailing number, not the monthly one</h3>
+<p>Your decision metric from February 2027 is “qualified Shorts views, last 90 days” — the figure in YouTube Analytics on a 90-day view. Check it weekly. If it is sliding towards 10 million, you have weeks to react while the window still holds your older, stronger days.</p>
+<h2>The honest bottom line</h2>
+<p>Most small creators reading this will not hold 10 million Shorts views every 90 days, and the Wire desk will not pretend otherwise. The 2027 rules quietly reclassify Shorts for small channels: from an income source into an audience source. Channels that accept that early — and build long-form, fan funding and deals on top of the audience — will barely notice February. Channels that keep budgeting around Shorts payouts are budgeting around money that is about to become conditional.</p>
+"""),
+ dict(slug="pakistan-creators-no-500-subscriber-tier",
+      title="Pakistan Creators: There Is No 500-Subscriber Tier — What That Changes",
+      category="getting-paid",
+      dek="The expanded YPP tier — 500 subscribers, fan funding, Shopping — is not available in Pakistan. YouTube’s own country list settles it. Here is what that means for your first rupee, and what to do instead.",
+      source=SRC_EXPANDED,
+      body="""
+<p>Somewhere in almost every Pakistani creator group, someone is giving this advice: “Get to 500 subscribers and you can start earning — memberships, Supers, Shopping.” It is good advice in India. It is wrong in Pakistan, and YouTube’s own help pages prove it in about thirty seconds.</p>
+<h2>The two lists YouTube actually publishes</h2>
+<p>YouTube runs two different country lists, and mixing them up is the source of the confusion. The first list — <strong>YPP availability</strong> — names the countries where the Partner Program exists at all. Pakistan is on it: Pakistani creators can join YPP, run ads and get paid. Nobody is disputing that.</p>
+<p>The second list sits on the help page for the <strong>expanded YouTube Partner Program</strong> — the earlier-access tier that lets eligible creators apply at <strong>500 subscribers</strong> with 3 valid public uploads in the last 90 days, plus either 3,000 qualified watch hours in 12 months or 3 million qualified Shorts views in 90 days. That tier unlocks fan funding (channel memberships, Super Chat, Super Stickers, Super Thanks) and Shopping features — earlier than ad revenue.</p>
+<p>Read that second list carefully and you will find India on it. You will find Bangladesh’s neighbours, half of Asia, most of the world. <strong>You will not find Pakistan.</strong> As of our check on 4 December 2026, Pakistan is not among the countries where the expanded tier is available. The help page even adds the line that settles arguments: if you are not in one of the listed countries, “there are no changes to the YouTube Partner Program for you.”</p>
+<h2>What that means in practice</h2>
+<ul>
+<li><strong>Your first monetization door is the full one:</strong> 1,000 subscribers plus 4,000 watch hours or 10 million Shorts views — and from 1 February 2027, 8,000 hours or 20 million Shorts views for new applicants. There is no earlier door.</li>
+<li><strong>No fan funding before full YPP.</strong> Memberships and Supers are features Indian creators at 500 subscribers can switch on. A Pakistani channel cannot — they arrive only with full partnership.</li>
+<li><strong>No Shopping early access either.</strong> The product-tagging route into affiliate income follows the same tier.</li>
+<li><strong>Nothing about this is a ban or a penalty.</strong> It is a rollout list. Pakistan is simply not in this wave of it, the same way Pakistan <em>is</em> in the main program. Do not let anyone sell you a “fix” — there is no setting, VPN trick or channel-country change that legitimately changes which list your audience and tax residency put you on, and faking your location risks the account itself.</li>
+</ul>
+<h2>What to do instead</h2>
+<p><strong>Plan for one threshold, not two.</strong> Every hour of strategy that assumes a 500-subscriber income milestone is wasted. Your plan has exactly one gate — full YPP — and until February 2027 it is the lowest it will ever be again. If you are anywhere near 4,000 hours, the calendar is your biggest asset; see <a href="/posts/ypp-bar-doubles-february-2027/">the full explainer on the doubling</a>.</p>
+<p><strong>Build income that does not need YPP at all.</strong> Brand deals, UGC work for local businesses, affiliate links in descriptions, and services sold to your audience all pay before monetization — and in Pakistan’s low-RPM reality, they often keep paying better after it. When a brand does approach you, price it properly with <a href="https://pricemydeal.pages.dev/?ref=creator-money-wire" target="_blank" rel="noopener">PriceMyDeal</a> instead of accepting the first number in a DM.</p>
+<p><strong>Keep an eye on the list, not on rumours.</strong> Country lists change; YouTube has expanded the tier in waves before. The page to bookmark is YouTube’s own expanded-YPP help page, and the day “Pakistan” appears on it, the Wire will report it — with the date we checked, as always.</p>
+<p>One more consequence worth naming: because the fan-funding door is closed, a Pakistani channel’s early audience has nothing to buy from you inside YouTube — no membership to join, no Super Thanks to send. If your viewers want to support you before full YPP, that support has to live somewhere else: a product, a service, a community off the platform. Creators in expanded-tier countries can postpone building that outside income. You cannot — and, built early, it becomes the income line that survives every policy change YouTube announces next.</p>
+<h2>The Wire desk view</h2>
+<p>The 500-subscriber tier was designed to let small creators earn something while they climb. Pakistani creators climb without it. That is not a reason to quit; it is a reason to plan honestly — one gate, a February deadline, and income built outside AdSense from day one. Anyone telling you otherwise is reading an Indian help page and calling it yours.</p>
+"""),
+ dict(slug="accept-new-ypp-terms-by-31-january-2027",
+      title="Accept the New YPP Terms by 31 January 2027: Step by Step",
+      category="policy-changes",
+      dek="Every existing partner must review and accept YouTube’s updated monetization terms in Studio by 31 January 2027, or earnings from the affected features pause on 1 February. The exact clicks, and what happens if you miss it.",
+      source=SRC_CHANGES,
+      body="""
+<p>This is the shortest post on the Wire and possibly the most valuable. If your channel is already in the YouTube Partner Program, there is one administrative task standing between you and an uninterrupted February: <strong>review and accept the updated YPP terms in YouTube Studio by 31 January 2027</strong>. It takes a few minutes. Missing it does not get you expelled — but from 1 February 2027, YouTube says plainly, you stop earning from the associated monetization features until you accept.</p>
+<h2>What you are actually accepting</h2>
+<p>The updated terms arrive as modules, and you may see more than one:</p>
+<ul>
+<li>The <strong>Watch Page Monetization Module</strong> — the terms behind long-form ad and Premium revenue.</li>
+<li>The <strong>Shorts Monetization Module</strong> — the terms behind Shorts ad revenue sharing and Shorts Premium revenue.</li>
+<li>The <strong>Commerce Product Module</strong> — YouTube is moving everyone onto the current version of these fan-funding terms. YouTube states this move changes no eligibility thresholds, no product behaviour and no revenue share; it is a legal-consistency update. Accept it by the same 31 January deadline.</li>
+</ul>
+<p>These modules sit on top of the changes taking effect 1 February 2027 — the doubled entry bar for new applicants, the 10-million-view Shorts earnings floor, and the updated channel activity test — all explained in <a href="/posts/ypp-bar-doubles-february-2027/">our full explainer</a>. Accepting the terms does not re-qualify you against the new entry thresholds; existing partners keep their status.</p>
+<h2>Step by step</h2>
+<ol>
+<li><strong>Sign in to YouTube Studio</strong> — on desktop or in the Studio app — with the account that owns the channel. If you run the channel through a Brand Account, be the owner, not an editor: only the right permission level can accept terms.</li>
+<li><strong>Find the terms notification.</strong> YouTube places it on your Studio dashboard, or in the <strong>Earn</strong> tab. If a banner about updated Partner Program terms is sitting there, that is the one.</li>
+<li><strong>Open each module and read it.</strong> Watch Page, Shorts, and Commerce Product if it is shown. The Wire desk’s rule: at minimum, read the sections on revenue share, payment and termination — the parts that decide your money.</li>
+<li><strong>Accept and submit each one.</strong> Tick, confirm, submit — per module, not once for the account. Half-done is the common failure: the Watch Page module accepted, the Shorts module still pending, Shorts money paused in February.</li>
+<li><strong>Verify.</strong> Return to the Earn tab and confirm no pending terms remain. A clean Earn page in January is the whole job done.</li>
+</ol>
+<h2>If you miss the deadline</h2>
+<p>Nothing explodes. You are not removed from YPP and your videos are not demonetized retroactively. What happens is narrower and dumber: from 1 February 2027, earnings from the features covered by the unaccepted modules <strong>stop</strong>, and they restart when you accept. Views earned while the tap was off are not back-paid. A channel that notices in March has simply donated February’s revenue from those features to nobody. Set the reminder for January, not for the 31st.</p>
+<h2>Two traps to avoid</h2>
+<p><strong>Phishing.</strong> A deadline like this is bait. YouTube’s acceptance flow lives inside YouTube Studio — you navigate there yourself. Treat any email, DM or “creator support” message asking you to accept terms through a link, or to “verify” your channel by signing in on an unfamiliar page, as hostile until proven otherwise. The Wire desk rule for every deadline on this site: open Studio by typing the address yourself.</p>
+<p><strong>The wrong channel.</strong> Creators with several channels must accept per channel, in each channel’s Studio. Accepting on your big channel does nothing for the small one.</p>
+<h2>While you are in Studio: two free checks</h2>
+<p>Accepting the terms puts you in the Earn tab anyway, so spend the extra minute on the two numbers February will judge you by. First, your qualified Shorts views over the last 90 days — the figure that decides whether Shorts pool money flows in February (see <a href="/posts/under-10m-shorts-views-2027-plan/">the plan if you are under 10 million</a>). Second, your activity position: 1,000 watch hours in 365 days, 1 million Shorts views in 90 days, or the upload minimums — any one of the three keeps you “active” under the new test. Knowing both numbers in December turns February from a surprise into a schedule.</p>
+<h2>The countdown is on this page</h2>
+<p>The Wire’s home page carries a live counter of the days left to accept. Do it today, while it is a two-minute task, instead of in the last week of January, when every creator on earth remembers at once. Then get back to the work that actually grows the channel — February’s other changes are already explained on this site, and unlike this one, they reward preparation measured in months.</p>
+"""),
+ dict(slug="shorts-creator-pool-how-the-45-percent-splits",
+      title="The Shorts Creator Pool: How the 45% Actually Splits",
+      category="earnings-maths",
+      dek="“Creators keep 45% of Shorts revenue” is true and almost useless. 45% of what, decided by whom, in which country? YouTube’s own four-step model, worked through with its own example numbers.",
+      source=SRC_SHORTS,
+      body="""
+<p>Ask how YouTube pays for Shorts and you will hear one number: 45%. It is a real number — it is in YouTube’s Shorts monetization policies — but on its own it explains nearly nothing, because it is 45% of an <em>allocation</em>, not 45% of the money advertisers spent near your video. Shorts has no per-view price. It has a pool, a split, and then your 45%. Here is the machinery, in the order YouTube itself describes it.</p>
+<h2>Step 1: Pool the month’s Shorts Feed ad revenue</h2>
+<p>Ads on Shorts do not run on your video; they run <em>between</em> videos in the Shorts Feed. So there is no “ad on your Short” to price. Instead, each month, the revenue from all those in-between ads is added together into one pot. That pot has two jobs: rewarding creators, and covering the cost of music licensing.</p>
+<h2>Step 2: Calculate the Creator Pool</h2>
+<p>From the pot, YouTube calculates the <strong>Creator Pool</strong> — the share of the money attributed to monetizing creators’ Shorts, based on engaged views and music usage across those Shorts. Music is where the first quiet deduction happens:</p>
+<ul>
+<li>A Short uploaded by a monetizing creator <strong>with no music</strong>: all of the revenue associated with it goes into the Creator Pool.</li>
+<li>A Short <strong>with music</strong>: the revenue associated with its views is split between the Creator Pool and music partners, based on the number of tracks used.</li>
+</ul>
+<p>Read that again if you build on trending audio: the track is not free. Its cost comes out before your percentage is ever applied — and your 45% is calculated the same either way, on whatever your allocation turns out to be.</p>
+<h2>Step 3: Allocate the pool, country by country</h2>
+<p>The Creator Pool is then divided among monetizing creators according to each creator’s share of total engaged views from monetizing creators’ Shorts — <strong>in each country separately</strong>. This is the step that makes “what does 1 million Shorts views pay?” an unanswerable question without a geography attached. A million engaged views in a high-ad-spend country claim a slice of a rich pool; the same million in a low-spend country claim a slice of a thin one. The view counts are identical. The money is not.</p>
+<h2>Step 4: Apply the 45%</h2>
+<p>Only now does the famous number appear: monetizing creators keep <strong>45% of their allocated revenue</strong>, whether or not music was used. YouTube’s own worked example makes it concrete: if the allocation maths assigns $900 of pool revenue to a creator’s views in a country, the 45% share is applied to that $900, and the creator earns <strong>$405</strong>. Note what the example quietly teaches: the $900 was never “their ad money” — it was an allocation from a shared pool, and the 45% is the last step, not the first.</p>
+<p>The same 45% rate applies to Shorts Premium revenue: YouTube pays 45% of the net Premium revenue allocated to monetizing creators for Shorts. And from February 2027 there is one addition — <strong>targeted Shorts ads</strong>: when an advertiser targets an ad to a small group of five or fewer channels, eligible creators earn a direct 45% of that specific ad’s net revenue, outside the pool logic.</p>
+<h2>What is not in the pool</h2>
+<p>Not every Short earns. Views from channels that are not monetizing partners do not generate pool allocations, and YouTube’s policy page lists exclusions — including views it counts as ineligible under its rules. From 1 February 2027, one more gate applies to the whole mechanism: you only participate in a month’s pool if your channel holds <strong>10 million qualified Shorts views in the last 90 days</strong> — the floor we plan around in <a href="/posts/under-10m-shorts-views-2027-plan/">this post</a>.</p>
+<h2>The Wire desk view</h2>
+<p>So when someone quotes you a Shorts “RPM”, understand what you are holding: the residue of a four-step division — total feed revenue, minus music’s share, divided by engaged views country by country, times 45%. Every step moves. That is why two channels with identical view counts post wildly different screenshots, and why this site will never print a single “Shorts pay rate” as fact. Estimate your own range with the <a href="https://yt-earnings.pages.dev/?ref=creator-money-wire" target="_blank" rel="noopener">YT Earnings calculator</a>, treat it as a range rather than a promise, and remember the only fixed number in the whole system is the last one: 45% of whatever the pool says you earned.</p>
+"""),
+ dict(slug="inauthentic-content-july-2025-what-gets-rejected",
+      title="“Inauthentic Content” (July 2025): What Actually Gets Rejected",
+      category="policy-changes",
+      dek="On 15 July 2025 YouTube renamed “repetitious content” to “inauthentic content” — and a thousand panic videos were born. YouTube’s own words say it was a clarification, not a crackdown. What the policy actually refuses, and what it does not.",
+      source=SRC_INAUTHENTIC,
+      body="""
+<p>On 15 July 2025, a line changed in YouTube’s channel monetization policies: the policy long called <strong>“repetitious content”</strong> was renamed <strong>“inauthentic content”</strong>. Within days, the rename had been reported as everything from a ban on AI videos to the end of faceless channels. YouTube saw the confusion coming and answered it in advance, in an official community post dated 10 July 2025. This post sticks to what YouTube actually said — because on this policy, the gap between the rumour and the text is where channels get hurt.</p>
+<h2>What YouTube said changed</h2>
+<p>In YouTube’s own words: “We’re not introducing a new YPP policy. This is a minor update to our long-standing ‘repetitious content’ guideline.” The update clarified that the policy includes content that is <strong>mass-produced or repetitive</strong> — “content viewers often consider spam” — and renamed the policy to say so. The underlying rule did not move: this content “has always been ineligible for monetization”, because YPP has always required content to be original and authentic. The guidelines, YouTube added, “apply regardless of how the content was made.”</p>
+<p>That last sentence is the one to underline. The policy judges the output, not the tooling. A hand-edited channel can violate it; an AI-assisted channel can pass it.</p>
+<h2>What actually gets rejected</h2>
+<p>YouTube gave concrete examples of the “mass-produced” pattern the policy targets:</p>
+<ul>
+<li><strong>A channel that uploads narrated stories with only superficial differences between them</strong> — the same template, the same structure, names and details swapped.</li>
+<li><strong>A channel that uploads slideshows that all have the same narration</strong> — one recording, endless cosmetic variation.</li>
+</ul>
+<p>The pattern to see is sameness at scale: content manufactured by changing the minimum possible input per video. Reviewers — and the policy — are looking at your channel as a body of work. Ten videos that are one video wearing ten hats is the textbook case. This is the rejection that lands on templated story channels, auto-generated slideshow farms and bulk “top 10” machines, and it lands at application review or later, whenever a human looks at the channel as a whole.</p>
+<h2>What does not get rejected — despite the rumours</h2>
+<ul>
+<li><strong>AI-assisted content.</strong> “We welcome creators using AI tools to enhance their storytelling, and channels that use AI in their content remain eligible to monetize.” AI voice, AI images, AI help with scripts — none of it is banned. What is refused is mass-produced sameness, with or without AI.</li>
+<li><strong>Reused content — under its own, unchanged policy.</strong> YouTube stated there were <strong>no changes to the reused content policies</strong> covering commentary, clips, compilations and reaction content. That material remains monetizable where you have added significant original commentary, modifications, or educational or entertainment value. Reused content (other people’s material, insufficiently transformed) and inauthentic content (your own material, mass-produced) are different policies refusing different things — most “I was rejected” stories that blur them are impossible to learn from.</li>
+<li><strong>Faceless channels as such.</strong> No official YouTube page sets a separate rule for channels without a face on camera. The camera is not the test; originality is.</li>
+</ul>
+<h2>How to stay on the right side of it</h2>
+<p>The practical test the Wire desk uses: watch five of your own videos back to back, the way a reviewer would. If the experience is one video five times — same structure, same narration pattern, interchangeable content — you are building the pattern this policy names, whatever tools you used. The fixes are editorial, not technical: vary the substance, not the wallpaper; put a recognisable point of view in the work; let each video contain something the previous one did not. Tools like CreatorFlow can help you draft hooks and structures — but a generator producing fifty near-identical scripts is the policy’s example, not its escape route. (Captions and editing polish from tools such as SubtitleFlow are presentation; they never were the issue.)</p>
+<h2>The Wire desk view</h2>
+<p>July 2025 changed a label, clarified a definition, and changed no outcomes for channels making genuinely varied work. The channels at risk were at risk on 14 July too, under the old name. If you take one sentence from this post, take YouTube’s: the policy is about content that is mass-produced or repetitive — and it applies regardless of how the content was made.</p>
+"""),
+]
+
+POST = {p["slug"]: p for p in POSTS}
+
+# ---------------------------------------------------------------- templates
+def head(title, desc, path, extra="", og_type="website"):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:site_name" content="Creator Money Wire">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE}{path}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="{ACCENT}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+{extra}</head>
+"""
+
+def header(current):
+    links = "".join(
+        f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in NAV)
+    return f"""<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/"><span class="logo-mark">{LOGO}</span>Creator Money Wire</a>
+    <nav class="main-nav" aria-label="Main">{links}</nav>
+  </div>
+</header>
+"""
+
+def tools_section():
+    cards = "".join(
+        f'<a class="sister-card" style="--sc:{c}" href="{u}" target="_blank" rel="noopener">'
+        f'<span class="sister-mark">{m}</span><span class="sister-body"><strong>{n}</strong>'
+        f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
+        for n, m, c, u, d in TOOLS)
+    return f"""<section class="sisters wrap">
+  <h2>Free creator tools from the same fleet</h2>
+  <div class="sister-grid">{cards}</div>
+</section>
+"""
+
+def footer():
+    return f"""{tools_section()}
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="foot-note">Facts checked on {CHECKED}. YouTube’s rules change often — always confirm on the official help pages linked in each post’s source box. Not financial advice.</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+def blog_schema():
+    data = {"@context": "https://schema.org", "@type": "Blog",
+            "name": "Creator Money Wire",
+            "description": "What YouTube actually pays and what just changed — dated policy-change and RPM-reality reporting for small creators.",
+            "url": BASE + "/",
+            "publisher": {"@type": "Organization", "name": "Creator Money Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def article_schema(p):
+    data = {"@context": "https://schema.org", "@type": "Article",
+            "headline": p["title"], "description": p["dek"],
+            "datePublished": PUBDATE, "dateModified": PUBDATE,
+            "author": {"@type": "Organization", "name": "Creator Money Wire — the Wire desk", "url": BASE + "/about/"},
+            "publisher": {"@type": "Organization", "name": "Creator Money Wire", "url": BASE + "/"},
+            "mainEntityOfPage": BASE + f'/posts/{p["slug"]}/',
+            "articleSection": CATEGORIES[p["category"]]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def post_card(p):
+    return (f'<a class="post-card" href="/posts/{p["slug"]}/" data-search="{(p["title"] + " " + p["dek"]).lower().replace(chr(34), "&quot;")}">'
+            f'<span class="post-cat">{CATEGORIES[p["category"]]}</span>'
+            f'<span class="post-title">{p["title"]}</span>'
+            f'<span class="post-dek">{p["dek"]}</span>'
+            f'<span class="post-meta">{PUBDATE_HUMAN} · Checked {CHECKED}</span></a>')
+
+def source_box(p):
+    return (f'<aside class="source-box"><h2>Sources</h2><p>{p["source"]}</p>'
+            f'<p class="checked-line">Checked on {CHECKED} by the Wire desk. If YouTube has updated a page since, the official page wins — tell us and we will correct the post.</p></aside>')
+
+# ---------------------------------------------------------------- pages
+def page_home():
+    cards = "".join(post_card(p) for p in POSTS)
+    title = "Creator Money Wire — What YouTube Actually Pays, and What Just Changed"
+    desc = "Dated YouTube policy changes and honest earnings maths for small creators: the 2027 YPP doubling, the 10M Shorts floor, the Creator Pool split — sourced from YouTube’s own pages."
+    if len(desc) > 160: desc = desc[:157] + "..."
+    body = f"""{header("/")}
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">The Wire desk · Policy changes &amp; earnings maths · No fake earnings claims, ever</p>
+    <h1>What YouTube actually pays. <span class="hl">And what just changed.</span></h1>
+    <p class="lede">YouTube is rewriting the money rules for small creators — a doubled entry bar, a rolling Shorts earnings floor, new terms with a hard deadline. Creator Money Wire reads YouTube’s official help and announcement pages so you don’t have to, dates everything, and shows its sources. Written for creators in Pakistan, India and the global South, where the RPM maths is hardest and the rumours are loudest.</p>
+  </div>
+  <div class="wrap countdown" aria-label="Deadline countdown">
+    <p class="cd-label">Days left to accept the new YPP terms — deadline 31 January 2027</p>
+    <p class="cd-numbers"><span id="cd-days">—</span> days · <span id="cd-hours">—</span> hrs · <span id="cd-mins">—</span> min · <span id="cd-secs">—</span> sec</p>
+    <p class="cd-note">Existing partners: accept in YouTube Studio or earnings from the affected features pause on 1 February 2027. <a href="/posts/accept-new-ypp-terms-by-31-january-2027/">Step by step →</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Latest from the Wire</h2>
+  <label class="search-label">Search posts
+    <input type="search" id="post-search" placeholder="Try “Shorts”, “Pakistan”, “terms”…" autocomplete="off"></label>
+  <div class="post-grid" id="post-grid">{cards}</div>
+  <p class="muted" id="search-empty" hidden>No post matches that search yet. Try a shorter word.</p>
+</section>
+<section class="wrap">
+  <h2>The three deadlines that run 2027</h2>
+  <div class="steps-grid">
+    <div class="step"><span class="step-n">31 Jan</span><h3>Accept the new terms</h3><p>Every existing partner reviews and accepts the updated YPP modules in YouTube Studio — or earnings from the affected features pause. <a href="/posts/accept-new-ypp-terms-by-31-january-2027/">The clicks →</a></p></div>
+    <div class="step"><span class="step-n">1 Feb</span><h3>The bar doubles</h3><p>New applicants need 1,000 subscribers plus 8,000 watch hours or 20 million Shorts views. Existing partners keep their status. <a href="/posts/ypp-bar-doubles-february-2027/">The explainer →</a></p></div>
+    <div class="step"><span class="step-n">90 days</span><h3>The Shorts floor rolls</h3><p>Shorts pay from the Creator Pool only in months where you hold 10 million qualified Shorts views across the last 90 days. <a href="/posts/under-10m-shorts-views-2027-plan/">The plan →</a></p></div>
+  </div>
+</section>
+<section class="wrap">
+  <h2>How the Wire works</h2>
+  <ul class="notes">
+    <li><strong>Official sources only.</strong> Every post ends with a source box naming the YouTube help or announcement page behind its facts.</li>
+    <li><strong>Dated, always.</strong> Every post carries the date its facts were checked. Policy moves; our pages say when they last looked.</li>
+    <li><strong>No earnings theatre.</strong> No dashboard screenshots, no “I made $X” claims, no invented RPM rate cards. Where YouTube publishes no number, we say so.</li>
+  </ul>
+</section>
+</main>
+{footer()}
+"""
+    extra = blog_schema() + '<script src="/assets/js/home.js" defer></script>\n'
+    return head(title, desc, "/", extra) + body
+
+def page_post(p):
+    others = "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"])
+    if not others:
+        others = "".join(post_card(o) for o in [q for q in POSTS if q["slug"] != p["slug"]][:2])
+    title = f'{p["title"]} | Creator Money Wire'
+    desc = p["dek"]
+    if len(desc) > 160: desc = desc[:157] + "..."
+    body = f"""{header("")}
+<main>
+<article class="wrap post">
+  <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
+  <h1>{p["title"]}</h1>
+  <p class="lede">{p["dek"]}</p>
+  <p class="post-meta">By the Wire desk · Published {PUBDATE_HUMAN} · Checked on {CHECKED}</p>
+  <div class="post-body">{p["body"]}</div>
+  {source_box(p)}
+</article>
+<section class="wrap">
+  <h2>More from the Wire</h2>
+  <div class="post-grid">{others}</div>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, f'/posts/{p["slug"]}/', article_schema(p), og_type="article") + body
+
+def page_category(slug):
+    name = CATEGORIES[slug]
+    posts = [p for p in POSTS if p["category"] == slug]
+    cards = "".join(post_card(p) for p in posts)
+    descs = {
+        "policy-changes": "Every dated YouTube policy change that touches creator money — announced, quoted from the official page, and checked on a stated date.",
+        "earnings-maths": "How the money is actually divided: pools, splits, floors and the arithmetic behind the numbers in your dashboard.",
+        "getting-paid": "The practical side of getting paid — eligibility by country, thresholds, and the income routes that do not wait for AdSense.",
+    }
+    title = f"{name} — Creator Money Wire"
+    desc = descs[slug]
+    body = f"""{header(f"/category/{slug}/")}
+<main>
+<section class="wrap page-head">
+  <p class="crumb"><a href="/">Home</a> / {name}</p>
+  <h1>{name}</h1>
+  <p class="lede">{descs[slug]}</p>
+</section>
+<section class="wrap">
+  <div class="post-grid">{cards}</div>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, f"/category/{slug}/", blog_schema()) + body
+
+def page_about():
+    title = "About Creator Money Wire — The Wire Desk, Its Sources, Its Rules"
+    desc = "Creator Money Wire is a dated, sourced blog about YouTube money: policy changes and earnings maths for small creators. No fake earnings claims, ever."
+    body = f"""{header("/about/")}
+<main>
+<section class="wrap page-head">
+  <h1>About Creator Money Wire</h1>
+</section>
+<section class="wrap">
+  <p>Creator Money Wire exists because YouTube money runs on two things small creators struggle to get at the same time: <strong>what the rules actually say</strong>, and <strong>when they changed</strong>. Announcement videos blur the first; rumour blurs the second. This site does one job: it reads YouTube’s official help and announcement pages, reports what they say about pay, thresholds and policy, and stamps every post with the date its facts were checked.</p>
+  <p>The Wire is written by <strong>the Wire desk</strong> — an editorial desk, not a personality. There are no author personas here, no guru, no “six-figure creator” byline, because the value is in the sourcing, not in a story about us.</p>
+  <h2>The honesty rules</h2>
+  <ul class="notes">
+    <li><strong>No fake earnings claims.</strong> We publish no income screenshots, no “this channel made $X” stories we cannot verify, and no RPM figures presented as rates. Where YouTube publishes the mechanics, we explain the mechanics.</li>
+    <li><strong>Official sources, named.</strong> Every post ends with a source box linking the YouTube help or announcement pages behind it.</li>
+    <li><strong>Dated checks.</strong> Every post carries a “checked on” line. When a rule changes, the post is updated and the date moves — visibly.</li>
+    <li><strong>Corrections over pride.</strong> If an official page contradicts something we published, the official page wins and the post is corrected.</li>
+  </ul>
+  <h2>Who it is for</h2>
+  <p>Small creators — especially in Pakistan, India and the global South — for whom the gap between an announcement headline and the actual help-page text can cost months of work. If a post here saves you one month of climbing towards a threshold that moved, the Wire has done its job.</p>
+  <p>Creator Money Wire is part of a small fleet of free creator tools, alongside <a href="https://yt-earnings.pages.dev" target="_blank" rel="noopener">YT Earnings</a> and <a href="https://pricemydeal.pages.dev" target="_blank" rel="noopener">PriceMyDeal</a>. It is not affiliated with YouTube or Google.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/about/") + body
+
+def page_privacy():
+    title = "Privacy — Creator Money Wire"
+    desc = "Creator Money Wire collects no personal data: no accounts, no comments, no newsletter forms. The search and countdown run in your browser."
+    body = f"""{header("/privacy/")}
+<main>
+<section class="wrap page-head">
+  <h1>Privacy</h1>
+</section>
+<section class="wrap">
+  <h2>The short version</h2>
+  <p>Creator Money Wire is a static blog. It has no accounts, no comments, no sign-up forms and no contact forms. The post search and the deadline countdown run entirely in your browser — what you type in the search box is never stored or sent anywhere.</p>
+  <h2>What we do not collect</h2>
+  <ul class="notes">
+    <li>No names, email addresses or channel details — the site never asks for them.</li>
+    <li>No analytics or advertising trackers are embedded by this site.</li>
+  </ul>
+  <h2>Links out</h2>
+  <p>Posts link to YouTube’s official help pages and to free tools in our fleet. When you follow a link, that site’s own privacy policy applies.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/privacy/") + body
+
+def page_404():
+    title = "Page not found — Creator Money Wire"
+    desc = "That page does not exist. Start again from the Creator Money Wire home page."
+    body = f"""{header("")}
+<main>
+<section class="wrap page-head">
+  <h1>That story was spiked</h1>
+  <p class="lede">The page you asked for does not exist. Start again from the <a href="/">latest posts</a>, or browse <a href="/category/policy-changes/">Policy Changes</a>, <a href="/category/earnings-maths/">Earnings Maths</a> and <a href="/category/getting-paid/">Getting Paid</a>.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/404.html") + body
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#8E24AA"/><path d="M10 16 L24 48 L32 26 L40 48 L54 16" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+"""
+
+# ---------------------------------------------------------------- main
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+    return path
+
+def main():
+    urls = []
+    def emit(path, html, url):
+        write(path, html); urls.append(url)
+    emit("index.html", page_home(), "/")
+    for p in POSTS:
+        emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
+    for slug in CATEGORIES:
+        emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("about/index.html", page_about(), "/about/")
+    emit("privacy/index.html", page_privacy(), "/privacy/")
+    write("404.html", page_404())
+    write("favicon.svg", FAVICON)
+    index = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"],
+              "category": CATEGORIES[p["category"]], "url": f'/posts/{p["slug"]}/',
+              "date": PUBDATE} for p in POSTS]
+    write("posts-index.json", json.dumps(index, indent=2) + "\n")
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{PUBDATE}</lastmod></url>\n' for u in urls)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
+    print(f"Built {len(urls)} pages + 404")
+
+if __name__ == "__main__":
+    main()
