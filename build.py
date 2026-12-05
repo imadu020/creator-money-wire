@@ -375,6 +375,7 @@ def head(title, desc, path, extra="", og_type="website"):
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
+<meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:site_name" content="Creator Money Wire">
 <meta property="og:type" content="{og_type}">
