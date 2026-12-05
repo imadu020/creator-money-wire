@@ -399,6 +399,7 @@ def header(current):
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 def tools_section():
@@ -496,15 +497,17 @@ def directory_section():
 
 
 def footer():
-    return f"""{tools_section()}
+    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
+{tools_section()}
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/ff4c7d62a99dcbcc9205cb182aa67156" target="_blank" rel="sponsored noopener">Sponsored</a></p>
     <p class="foot-note">Facts checked on {CHECKED}. YouTube’s rules change often — always confirm on the official help pages linked in each post’s source box. Not financial advice.</p>
   </div>
 </footer>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/ads.js" defer></script>
 </body>
 </html>
 """
@@ -789,7 +792,7 @@ def page_privacy():
   <h2>What we do not collect</h2>
   <ul class="notes">
     <li>No names, email addresses or channel details — the site never asks for them.</li>
-    <li>No analytics or advertising trackers are embedded by this site.</li>
+    <li>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</li>
   </ul>
   <h2>Links out</h2>
   <p>Posts link to YouTube’s official help pages and to free tools in our fleet. When you follow a link, that site’s own privacy policy applies.</p>
