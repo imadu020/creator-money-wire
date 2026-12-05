@@ -34,10 +34,10 @@ CATEGORIES = {
 }
 
 TOOLS = [
-    ("YT Earnings", "Y", "#C62828", "https://yt-earnings.pages.dev/?ref=creator-money-wire", "What a channel this size actually earns — RPM estimates by niche and country"),
-    ("PriceMyDeal", "P", "#6A1B9A", "https://pricemydeal.pages.dev/?ref=creator-money-wire", "Price a brand deal, sponsorship or UGC offer before you say yes"),
-    ("CreatorFlow", "C", "#00897B", "https://creatorflow.pages.dev/?ref=creator-money-wire", "Hooks, titles and scripts for your next upload"),
-    ("SubtitleFlow", "S", "#3949AB", "https://subtitleflow.pages.dev/?ref=creator-money-wire", "Subtitles and captions that keep viewers watching longer"),
+    ("YT Earnings", "Y", "#C62828", "https://yt-earnings.pages.dev", "YouTube earnings calculator by views, niche and country"),
+    ("PriceMyDeal", "P", "#6A1B9A", "https://pricemydeal.pages.dev", "Sponsorship and brand-deal rate calculators for creators"),
+    ("CreatorFlow", "C", "#00897B", "https://creatorsflow-ai.pages.dev", "Free tools and guides for YouTube creators"),
+    ("SubtitleFlow", "S", "#3949AB", "https://subtitleflow-ai.pages.dev", "Subtitle tools: convert, merge, resync and fix SRT files"),
 ]
 
 SRC_CHANGES = ("YouTube Help — “Changes to the YouTube Partner Program” (support.google.com/youtube/answer/12843009), "
@@ -400,12 +400,12 @@ def header(current):
 
 def tools_section():
     cards = "".join(
-        f'<a class="sister-card" style="--sc:{c}" href="{u}" target="_blank" rel="noopener">'
+        f'<a class="sister-card" style="--sc:{c}" href="{u}">'
         f'<span class="sister-mark">{m}</span><span class="sister-body"><strong>{n}</strong>'
         f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
         for n, m, c, u, d in TOOLS)
     return f"""<section class="sisters wrap">
-  <h2>Free creator tools from the same fleet</h2>
+  <h2>Related sites</h2>
   <div class="sister-grid">{cards}</div>
 </section>
 """
