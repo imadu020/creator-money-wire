@@ -410,12 +410,83 @@ def tools_section():
 </section>
 """
 
+# ---------------------------------------------------------------- fleet directory
+# "All our websites" — the complete live fleet (WebMint hub list, 5 Dec 2026).
+# The site itself is excluded from its own directory (matched on BASE).
+DIRECTORY = [
+    ("Study & Scholarships", [
+        ("ScholarPath", "https://web.scholarpath.workers.dev", "Scholarships for Pakistani students"),
+        ("Scholarship Deadline Wire", "https://scholarship-deadline-wire.pages.dev", "Verified scholarship deadlines, dated"),
+        ("Meritwala", "https://meritwala.pages.dev", "MDCAT merit calculator"),
+        ("GradeHisab", "https://gradehisab.pages.dev", "GPA & CGPA calculator"),
+        ("Typing Test Hub", "https://typingtesthub.pages.dev", "Typing speed test & courses"),
+    ]),
+    ("Travel & Visas", [
+        ("ETA Atlas", "https://eta-atlas.pages.dev", "ETA, ESTA & ETIAS checker"),
+        ("Arrival Atlas", "https://arrival-atlas.pages.dev", "Digital arrival forms guide"),
+        ("Travel Rules Wire", "https://travel-rules-wire.pages.dev", "Travel rules, dated changes"),
+        ("Descent Atlas", "https://citizenship-atlas.pages.dev", "Citizenship by descent checker"),
+        ("Work-Abroad Finder", "https://work-abroad-finder.pages.dev", "Work abroad by passport & age"),
+        ("UAE Fines Hub", "https://uae-fines-hub.pages.dev", "UAE fines & overstay costs"),
+        ("Gulf Settlement Wire", "https://gulf-settlement-wire.pages.dev", "Gulf gratuity & settlement rights"),
+    ]),
+    ("Creator Tools", [
+        ("CreatorFlow", "https://creatorsflow-ai.pages.dev", "Free tools for YouTubers"),
+        ("SubtitleFlow", "https://subtitleflow-ai.pages.dev", "Subtitle tools & converters"),
+        ("Creator Money Wire", "https://creator-money-wire.pages.dev", "YouTube pay & policy news"),
+        ("YT Earnings", "https://yt-earnings.pages.dev", "YouTube money calculator"),
+        ("PriceMyDeal", "https://pricemydeal.pages.dev", "Brand-deal price calculator"),
+    ]),
+    ("Money & Pakistan Tools", [
+        ("PakCalc", "https://pakcalc.pages.dev", "Pakistan income tax calculator"),
+        ("BijliHisab", "https://bijlihisab.pages.dev", "Electricity bill calculator"),
+        ("PhoneHisab", "https://phonehisab.pages.dev", "Mobile PTA tax calculator"),
+    ]),
+    ("Everyday Tools", [
+        ("Data File Workbench", "https://datafileworkbench.pages.dev", "Convert & clean data files"),
+        ("PDF Tools Hub", "https://pdftoolshub.pages.dev", "PDF tools in your browser"),
+        ("Image Tools Hub", "https://imagetoolshub-38j.pages.dev", "Image tools in your browser"),
+        ("Text Tools Hub", "https://texttoolshub.pages.dev", "Word counter & text tools"),
+        ("DraftMint", "https://draftmint.pages.dev", "Writing tools & word finder"),
+        ("Datemint", "https://datemint.pages.dev", "Age & date calculators"),
+        ("Qraftly", "https://qraftly.pages.dev", "QR code maker"),
+        ("PehchanPhoto", "https://pehchanphoto.pages.dev", "ID photo maker"),
+    ]),
+    ("Fun & Entertainment", [
+        ("Playpocket", "https://playpocket.pages.dev", "200 free browser games"),
+        ("Dreamland", "https://dreamlandhd.pages.dev", "Free legal movies & anime"),
+        ("Dreamland Audio", "https://dreamland-audio.pages.dev", "Free audiobooks read aloud"),
+        ("AniMint", "https://animint.pages.dev", "Anime charts, seasons & manga"),
+        ("Anime Watch-Order Wire", "https://anime-watch-order-wire.pages.dev", "Anime watch orders & filler skips"),
+        ("Whirlpop", "https://whirlpop.pages.dev", "Spin wheel & name picker"),
+    ]),
+    ("Hub", [
+        ("WebMint", "https://webmintpk.pages.dev", "All our sites in one hub"),
+    ]),
+]
+
+def directory_section():
+    groups = ""
+    for cluster, sites in DIRECTORY:
+        items = "".join(
+            f'<li><a href="{u}">{n}</a> \u2014 {d}</li>'
+            for n, u, d in sites if u != BASE)
+        if items:
+            groups += f'<div class="dir-group"><h3>{cluster}</h3><ul class="dir-list">{items}</ul></div>'
+    return f"""<section class="fleet-directory wrap" id="all-our-websites">
+  <h2>All our websites</h2>
+  <p class="dir-intro">One small fleet of free sites \u2014 study, travel, creator and everyday tools, plus games and legal entertainment. Every site is free to use.</p>
+  <div class="dir-grid">{groups}</div>
+</section>
+"""
+
+
 def footer():
     return f"""{tools_section()}
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
     <p class="foot-note">Facts checked on {CHECKED}. YouTube’s rules change often — always confirm on the official help pages linked in each post’s source box. Not financial advice.</p>
   </div>
 </footer>
@@ -504,6 +575,7 @@ def page_home():
   </ul>
 </section>
 </main>
+{directory_section()}
 {footer()}
 """
     extra = blog_schema() + '<script src="/assets/js/home.js" defer></script>\n'

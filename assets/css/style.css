@@ -99,3 +99,13 @@ p, li { font-size: 1rem; }
 .tl-date { flex: none; width: 130px; font-weight: 800; color: #8E24AA; }
 .tl-body h3 { margin-top: 0; }
 @media (max-width: 640px) { .tl-item { flex-direction: column; gap: 4px; } .tl-date { width: auto; } }
+
+/* fleet directory — All our websites */
+.fleet-directory { margin-top: 44px; }
+.dir-intro { color: #5b5560; font-size: 0.92rem; }
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 24px; }
+.dir-group h3 { font-size: 0.95rem; color: #8E24AA; margin: 14px 0 4px; }
+.dir-list { list-style: none; margin: 0; padding: 0; }
+.dir-list li { font-size: 0.9rem; margin: 0.32em 0; color: #5b5560; }
+.dir-list a { font-weight: 700; color: #8E24AA; text-decoration: none; }
+.dir-list a:hover { text-decoration: underline; }
