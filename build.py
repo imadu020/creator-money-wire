@@ -10,9 +10,11 @@ import json, os
 
 BASE = "https://creator-money-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "4 December 2026"
+CHECKED = "5 December 2026"
 PUBDATE = "2026-12-04"
 PUBDATE_HUMAN = "4 December 2026"
+NEWDATE = "2026-12-05"
+NEWDATE_HUMAN = "5 December 2026"
 INDEXNOW_KEY = "56109ef3a81dee17b79b2164b8802b81"
 ACCENT = "#8E24AA"
 
@@ -22,6 +24,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
 
 NAV = [("/", "Home"), ("/category/policy-changes/", "Policy Changes"),
        ("/category/earnings-maths/", "Earnings Maths"), ("/category/getting-paid/", "Getting Paid"),
+       ("/ypp-checker/", "Eligibility Checker"), ("/ypp-change-log/", "Change Log"),
        ("/about/", "About")]
 
 CATEGORIES = {
@@ -45,10 +48,84 @@ SRC_EXPANDED = ("YouTube Help — “Overview of the expanded YouTube Partner Pr
                 "country list read in full, 4 December 2026.")
 SRC_INAUTHENTIC = ("TeamYouTube — “Response to creator questions about YPP policies (July 2025)” (support.google.com/youtube/thread/356734251), "
                    "and YouTube Help — channel monetization policies. Read 4 December 2026.")
+SRC_ADSENSE = ("Google AdSense Help — “Payment thresholds” (support.google.com/adsense/answer/1709871), "
+               "“Payment timelines for AdSense” (answer/7164703) and “Steps to getting paid” (answer/1709858). "
+               "Read in full 5 December 2026.")
+SRC_EXPANDED5 = ("YouTube Help — “Overview of the expanded YouTube Partner Program” (support.google.com/youtube/answer/13429240), "
+                 "country list and thresholds read in full, 5 December 2026; February 2027 position from “Changes to the YouTube Partner Program” (answer/12843009).")
 
 # ---------------------------------------------------------------- posts
 # body is HTML. Every post carries: checked line + source box (added by template).
 POSTS = [
+ dict(slug="adsense-pakistan-payment-thresholds-and-holds",
+      title="AdSense for Pakistani YouTubers: Payment Thresholds, Holds and the Monthly Timeline",
+      category="getting-paid",
+      date=NEWDATE, date_human=NEWDATE_HUMAN,
+      dek="Getting into YPP is only half the job — AdSense pays nothing until your balance crosses a set of thresholds, in the right order, with no holds. Google’s own numbers, and the Pakistan currency catch nobody mentions.",
+      source=SRC_ADSENSE,
+      body="""
+<p>Ask a room of newly monetized Pakistani creators when their first payment arrives and you will hear a confident answer: “When I hit $100.” That number is real — it is in Google’s own AdSense help pages — but it is only one of <strong>five thresholds</strong> standing between your channel and your bank, and it is not even the first one you meet. This post walks the whole staircase, in the order Google built it, using only Google’s published figures — including the part that matters most in Pakistan and is almost never said out loud: <strong>Google’s threshold table has no Pakistani rupee row.</strong></p>
+<h2>The five thresholds, in Google’s own table</h2>
+<p>AdSense Help’s “Payment thresholds” page is explicit that thresholds “vary depending on the reporting currency in your account” — currency, not country. For an account reporting in US dollars, the table reads:</p>
+<ul>
+<li><strong>Tax information — $0.</strong> Depending on your location, tax information may be required from the start.</li>
+<li><strong>Identity verification — $0.</strong> Google states the identity verification threshold “is now $0”: you must verify your identity before the account can start showing ads and receiving payments.</li>
+<li><strong>Address verification — $10</strong> (or local equivalent). At this level Google verifies your payment address with a PIN sent by post. The “Steps to getting paid” page says the PIN may take up to 2–3 weeks to arrive, and you have 4 months from the date it is generated to enter it.</li>
+<li><strong>Payment method selection — $10.</strong> Only when your balance reaches this threshold can you choose a form of payment; the methods offered to your account are the ones shown in AdSense at that point.</li>
+<li><strong>Payment — $100.</strong> “You’ll be paid out when your outstanding earnings reach the payment threshold, as long as there are no holds on your account and you’re in compliance with our Program policies.”</li>
+</ul>
+<p>There is also a cancellation threshold of $10: close an account with a balance above it and the final payment follows within approximately 90 days of the end of the month, provided the steps to get paid are complete.</p>
+<h2>The Pakistan catch: read the currency rows, not the rumours</h2>
+<p>Read Google’s table in full — we did, on 5 December 2026 — and you will find rows for the US dollar, euro (€70 payment threshold), pound (£60), Indian neighbour currencies and more than two dozen others. <strong>There is no PKR row.</strong> That is not an oversight you can appeal; it is how the system is documented. What it means practically is simple: the threshold that governs your account is the one attached to <em>your account’s reporting currency</em>, shown on your own Payments page — for a US-dollar-reporting account, the $100 line above. Anyone quoting you a rupee threshold is quoting a number Google does not publish. Check your own Payments page; it is the only page whose figure applies to you.</p>
+<p>One more structural point Pakistani creators miss: thresholds apply <strong>per payments account</strong>. If you hold separate payments accounts for AdSense and YouTube, Google states each one “needs to reach the payment threshold to be paid out” — balances do not merge to cross the line.</p>
+<h2>The monthly timeline, once you are over the line</h2>
+<p>Crossing $100 does not put money in motion the same day. Google’s “Payment timelines” page runs a fixed monthly cycle:</p>
+<ul>
+<li><strong>7th–12th:</strong> finalized YouTube earnings for the previous month are added to your YouTube payments account balance in AdSense.</li>
+<li><strong>By the 20th:</strong> changes to payment information — including removing payment holds — must be completed on or before the 20th, and your total balance on the 20th must reach the payment threshold. Miss either condition and “you will not be paid that month and your balance will be rolled over to the following month.” Nothing is lost; it is deferred.</li>
+<li><strong>21st–26th:</strong> a “Payment pending” line appears and the payment is issued to your banking institution. Google says you receive it up to seven business days after it was issued, and if the 21st falls on a weekend or holiday, issuing may shift to the first business day after.</li>
+</ul>
+<p>So the honest answer to “when does June’s money arrive?” is: finalized in early July, issued between 21 and 26 July if the balance and holds were right on the 20th, in your hands up to seven business days after issue. Every “AdSense is late” panic that ignores the 20th-of-the-month rule is a panic about a calendar, not a company.</p>
+<h2>Holds: the reasons money stops even above $100</h2>
+<p>A payment hold overrides the threshold entirely. From Google’s own pages, the blocking conditions are the unfinished items on the “steps to getting paid” path: identity not verified, address not verified (the PIN step), required tax information not submitted, no payment method selected, or an account not in compliance with program policies. Google also lets you place a <strong>self-hold</strong> — a deliberate pause of up to one year, set in Payments settings — which is worth knowing about mainly so you can check you have not set one by accident, and so you know a raised personal payment threshold in your settings is your own doing, not Google’s. The fix for every hold is the same shape: the alert sits on your Payments page, names the missing step, and must be cleared <strong>by the 20th</strong> to make that month’s payment run.</p>
+<h2>The Wire desk checklist</h2>
+<ol>
+<li>Verify identity as soon as AdSense asks — the threshold is $0, so it can be asked immediately.</li>
+<li>At $10, order the address PIN early and enter it well inside the 4-month window; postal time to Pakistan is your risk, not Google’s.</li>
+<li>At $10, select your payment method in the same session.</li>
+<li>Submit any tax information your account requests before it becomes a hold.</li>
+<li>Read your balance on the 20th, not the 21st — that is the day the month is decided.</li>
+</ol>
+<h2>The Wire desk view</h2>
+<p>For a Pakistani channel, the $100 threshold is not a finish line; at local RPMs it can be most of a year of earnings, which is exactly why the smaller gates matter — a PIN left unentered for four months can cost more than a slow quarter. The system is not mysterious. It is a staircase with published numbers, a monthly calendar with published dates, and one honest gap — no PKR row — that your own Payments page, and only that page, fills in.</p>
+"""),
+ dict(slug="the-3-uploads-in-90-days-rule-explained",
+      title="The 3 Uploads in 90 Days Rule: The Lower Tier’s Quiet Condition",
+      category="getting-paid",
+      date=NEWDATE, date_human=NEWDATE_HUMAN,
+      dek="Everyone quotes the lower YPP tier as “500 subscribers”. Almost nobody quotes its second condition: 3 valid public uploads in the last 90 days. What counts, how the rolling window traps returning creators, and why Pakistan watches from outside.",
+      source=SRC_EXPANDED5,
+      body="""
+<p>Quote the expanded YouTube Partner Program anywhere and you will hear two numbers: 500 subscribers, and 3,000 watch hours or 3 million Shorts views. There is a third condition, sitting in the middle of YouTube’s own sentence, that decides real applications — and it is the one that quietly expires while you are not looking: <strong>3 valid public uploads in the last 90 days</strong>. This post gives that rule the full treatment: what it is, where it applies, how the rolling window works against returning creators, and the February 2027 position.</p>
+<h2>The full sentence, from YouTube’s help page</h2>
+<p>YouTube’s expanded-YPP page states the eligibility thresholds as two complete routes, and the upload rule appears in both:</p>
+<ul>
+<li><strong>500 subscribers</strong>, with <strong>3 valid public uploads in the last 90 days</strong>, and <strong>3,000 qualified watch hours in the last 12 months</strong> — or</li>
+<li><strong>500 subscribers</strong>, with <strong>3 valid public uploads in the last 90 days</strong>, and <strong>3 million qualified Shorts views in the last 90 days</strong>.</li>
+</ul>
+<p>Meeting them — in a country where the expanded tier is available — lets a creator apply for earlier access to fan funding (channel memberships, Super Chat, Super Stickers, Super Thanks) and YouTube Shopping features. It does <strong>not</strong> unlock ad or Premium revenue sharing; that still requires the full tier of 1,000 subscribers plus the watch thresholds. The same page lists the standing requirements around the numbers: follow the channel monetization policies, be based in an available country, have 2-Step Verification on, and link one active AdSense for YouTube account. If you are not yet eligible, the page’s own advice is to select “Get notified” in the Earn area of YouTube Studio.</p>
+<h2>Why the upload rule exists — and why it bites</h2>
+<p>The watch thresholds measure your past year or past quarter. The upload rule measures something else: whether the channel is <em>currently alive</em>. Three uploads across 90 days is a deliberately low bar — roughly one public upload a month — but it is a <strong>rolling</strong> window, and rolling windows have a property that fixed deadlines do not: they move while you sleep. An upload that counted in October ages out in January. A channel can hold 500 subscribers and 3,000 hours permanently — subscribers rarely leave in bulk and hours stay counted for 12 months — while its upload count silently drops from 3 to 2 on an ordinary Tuesday, taking eligibility with it.</p>
+<p>The trap case is the returning creator. A channel that published heavily in 2025, paused, and comes back in 2027 with its hours intact will find the audience thresholds met and the activity condition failed — not because of anything it did wrong, but because the last 90 days are empty. The fix is equally unglamorous: three genuine public uploads, spaced so the window never empties again. One upload every three weeks keeps the count at three with margin; one a month keeps it alive with none. Note that February 2027 brings a separate, programme-wide activity test for partners — a different rule, covered in <a href="/posts/ypp-bar-doubles-february-2027/">our explainer</a> — do not merge the two in your planning.</p>
+<h2>What “valid public” is doing in that sentence</h2>
+<p>Two words in the rule carry weight. <strong>Public</strong>: an upload only counts while it is a public upload — work sitting in private or unlisted form is not an upload the public, or this rule, can see. <strong>Valid</strong>: the upload must be a real, policy-compliant upload to your channel; the application that follows is reviewed against the channel monetization policies as a whole, so three uploads manufactured to trip a counter — near-identical, mass-produced filler — walk straight into the <a href="/posts/inauthentic-content-july-2025-what-gets-rejected/">inauthentic content policy</a> at review. The rule is an activity test, not a loophole, and YouTube reviews the channel, not the counter.</p>
+<h2>The Pakistan paragraph — read it before planning around this tier</h2>
+<p>Everything above describes a tier that, as we have reported twice and re-checked on the official country list on 5 December 2026, <strong>is not available in Pakistan</strong>. The expanded programme is a country rollout; Pakistan is not on the list, and YouTube’s page states that creators outside the listed countries see “no changes to the YouTube Partner Program for you.” So for a Pakistani channel, the 3-uploads rule is knowledge, not a target: your first door remains full YPP, and the uploads habit is still worth building — because the same consistency is what the February 2027 activity test rewards, and because a channel uploading steadily is the only kind that reaches 4,000 (soon 8,000) hours anyway. If you create from a country on the list — India is — the rule is a live condition of your application, and the rolling window deserves a calendar reminder of its own. Our full fact-check of the confusion this causes is <a href="/posts/the-500-subscriber-myth-pakistan-fact-check/">here</a>.</p>
+<h2>February 2027 changes nothing here</h2>
+<p>YouTube’s changes page is explicit that the February 2027 update makes <strong>no changes to the eligibility requirements for fan funding</strong> — the tier this rule belongs to. The 500 subscribers, the 3 valid public uploads in 90 days, and the 3,000 hours or 3 million Shorts views all survive the doubling untouched, in the countries that have them. What doubles is the ad-revenue door above it. Which produces the odd, true summary of 2027: the lower tier’s quiet condition stays exactly as demanding as it is today — three uploads, every 90 days, forever rolling — while the door it leads towards gets twice as far away for new applicants.</p>
+<h2>The Wire desk view</h2>
+<p>Thresholds get the headlines because they are big numbers. Conditions get the applications, because they are the part that expires. If you are in an eligible country and anywhere near 500 subscribers, treat the upload rule as a standing order rather than a milestone: it is never “done”, only currently true. And if you are in Pakistan, file this post under the most useful category there is — a rule you fully understand, that does not apply to you, quoted daily by people who have not read it.</p>
+"""),
  dict(slug="ypp-bar-doubles-february-2027",
       title="1 February 2027: The YPP Bar Doubles — The Full Explainer",
       category="policy-changes",
@@ -338,7 +415,7 @@ def footer():
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
     <p class="foot-note">Facts checked on {CHECKED}. YouTube’s rules change often — always confirm on the official help pages linked in each post’s source box. Not financial advice.</p>
   </div>
 </footer>
@@ -358,7 +435,7 @@ def blog_schema():
 def article_schema(p):
     data = {"@context": "https://schema.org", "@type": "Article",
             "headline": p["title"], "description": p["dek"],
-            "datePublished": PUBDATE, "dateModified": PUBDATE,
+            "datePublished": p.get("date", PUBDATE), "dateModified": p.get("date", PUBDATE),
             "author": {"@type": "Organization", "name": "Creator Money Wire — the Wire desk", "url": BASE + "/about/"},
             "publisher": {"@type": "Organization", "name": "Creator Money Wire", "url": BASE + "/"},
             "mainEntityOfPage": BASE + f'/posts/{p["slug"]}/',
@@ -370,7 +447,7 @@ def post_card(p):
             f'<span class="post-cat">{CATEGORIES[p["category"]]}</span>'
             f'<span class="post-title">{p["title"]}</span>'
             f'<span class="post-dek">{p["dek"]}</span>'
-            f'<span class="post-meta">{PUBDATE_HUMAN} · Checked {CHECKED}</span></a>')
+            f'<span class="post-meta">{p.get("date_human", PUBDATE_HUMAN)} · Checked {CHECKED}</span></a>')
 
 def source_box(p):
     return (f'<aside class="source-box"><h2>Sources</h2><p>{p["source"]}</p>'
@@ -412,6 +489,13 @@ def page_home():
   </div>
 </section>
 <section class="wrap">
+  <h2>Check yourself against the rules</h2>
+  <div class="steps-grid">
+    <div class="step"><span class="step-n">Tool</span><h3>Am I still eligible?</h3><p>Enter your subscribers, watch hours and Shorts views and see your verdict under today’s YPP rules <em>and</em> under the 1 February 2027 rules — including the Shorts earnings floor for existing partners. <a href="/ypp-checker/">Run the checker →</a></p></div>
+    <div class="step"><span class="step-n">Log</span><h3>Every change, dated</h3><p>The YPP change log: every verified policy change that touches creator money, on one timeline — from the July 2025 inauthentic-content rename to the February 2027 bar. <a href="/ypp-change-log/">Read the change log →</a></p></div>
+  </div>
+</section>
+<section class="wrap">
   <h2>How the Wire works</h2>
   <ul class="notes">
     <li><strong>Official sources only.</strong> Every post ends with a source box naming the YouTube help or announcement page behind its facts.</li>
@@ -438,7 +522,7 @@ def page_post(p):
   <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
   <h1>{p["title"]}</h1>
   <p class="lede">{p["dek"]}</p>
-  <p class="post-meta">By the Wire desk · Published {PUBDATE_HUMAN} · Checked on {CHECKED}</p>
+  <p class="post-meta">By the Wire desk · Published {p.get("date_human", PUBDATE_HUMAN)} · Checked on {CHECKED}</p>
   <div class="post-body">{p["body"]}</div>
   {source_box(p)}
 </article>
@@ -476,6 +560,107 @@ def page_category(slug):
 {footer()}
 """
     return head(title, desc, f"/category/{slug}/", blog_schema()) + body
+
+FAQS = [
+    ("What do I need to join the YouTube Partner Program for ad revenue right now?",
+     "Until 31 January 2027: 1,000 subscribers plus either 4,000 qualified public watch hours in the last 12 months or 10 million qualified Shorts views in the last 90 days, followed by a policy review."),
+    ("What changes on 1 February 2027?",
+     "For new applicants, the viewing thresholds double: 1,000 subscribers plus either 8,000 qualified watch hours in the last 365 days or 20 million qualified Shorts views in the last 90 days. The subscriber requirement does not change."),
+    ("I am already a partner. Do I have to re-qualify under the new thresholds?",
+     "No. YouTube states that creators already earning ad and Premium revenue keep their place. Existing partners do not re-qualify against 8,000 hours or 20 million Shorts views — but they must accept the updated terms in YouTube Studio by 31 January 2027."),
+    ("What is the Shorts earnings floor from February 2027?",
+     "From 1 February 2027, a channel earns from the Shorts Creator Pool and Shorts Premium revenue only in months where it holds at least 10 million qualified Shorts views in the last 90 days. Falling under the floor pauses Shorts pool earnings; it does not remove you from YPP and does not touch long-form revenue."),
+    ("Can a creator in Pakistan join YPP at 500 subscribers?",
+     "No. The 500-subscriber expanded tier (fan funding and Shopping) is a country rollout, and Pakistan is not on YouTube’s published list of countries where it is available, as checked on 5 December 2026. A Pakistani channel’s first door is full YPP."),
+    ("What happens if I miss the 31 January 2027 terms deadline?",
+     "You are not removed from YPP and your status is unaffected. Earnings from the features covered by any terms module you have not accepted pause from 1 February 2027 and restart when you accept in YouTube Studio. The paused period is not back-paid."),
+]
+
+def faq_schema():
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def faq_block():
+    items = "".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQS)
+    return f'<section class="wrap"><h2>Eligibility questions, answered from the official pages</h2>{items}</section>'
+
+def page_checker():
+    title = "Am I Still Eligible? — YPP Checker (Current Rules vs 1 February 2027) | Creator Money Wire"
+    desc = "Enter your subscribers, watch hours and Shorts views: see your YPP verdict under today’s rules and under the 1 February 2027 rules. Runs in your browser."
+    if len(desc) > 160: desc = desc[:157] + "..."
+    body = f"""{header("/ypp-checker/")}
+<main>
+<section class="wrap page-head">
+  <p class="crumb"><a href="/">Home</a> / Eligibility Checker</p>
+  <h1>Am I still eligible?</h1>
+  <p class="lede">Enter your channel’s numbers once and get two verdicts: where you stand under the YPP rules in force today, and where you will stand on <strong>1 February 2027</strong>, when the entry bar doubles for new applicants and the Shorts earnings floor starts. Everything runs in your browser — no numbers are stored or sent anywhere.</p>
+</section>
+<section class="wrap">
+  <form class="checker" id="ypp-form">
+    <label>Your status
+      <select id="ck-status">
+        <option value="none">Not in YPP yet</option>
+        <option value="partner">Already a partner (ad &amp; Premium revenue)</option>
+      </select></label>
+    <label>Subscribers
+      <input type="number" id="ck-subs" min="0" step="1" value="0"></label>
+    <label>Qualified public watch hours (last 12 months)
+      <input type="number" id="ck-hours" min="0" step="1" value="0"></label>
+    <label>Qualified Shorts views (last 90 days)
+      <input type="number" id="ck-shorts" min="0" step="1" value="0"></label>
+    <label>Valid public uploads (last 90 days) — for the 500-subscriber tier check
+      <input type="number" id="ck-uploads" min="0" step="1" value="0"></label>
+    <button type="submit" class="ck-btn">Check my eligibility</button>
+  </form>
+  <div id="ck-results" aria-live="polite"></div>
+  <p class="muted">Thresholds from YouTube Help — “Changes to the YouTube Partner Program” (answer/12843009) and “Overview of the expanded YouTube Partner Program” (answer/13429240), checked on {CHECKED}. Meeting the numbers earns a policy review, not a guarantee of acceptance. The 500-subscriber tier exists only in countries on YouTube’s published list — Pakistan is not on it.</p>
+</section>
+{faq_block()}
+</main>
+{footer()}
+"""
+    extra = faq_schema() + '<script src="/assets/js/checker.js" defer></script>\n'
+    return head(title, desc, "/ypp-checker/", extra) + body
+
+CHANGELOG = [
+    ("15 July 2025", "“Repetitious content” becomes “inauthentic content”",
+     "YouTube renames its long-standing repetitious-content guideline to “inauthentic content” and clarifies that it covers mass-produced or repetitive content. YouTube states it is a clarification, not a new policy, and that reused-content rules do not change.",
+     "/posts/inauthentic-content-july-2025-what-gets-rejected/"),
+    ("10 August 2026", "YouTube announces the February 2027 changes",
+     "YouTube announces that from 1 February 2027 the YPP entry bar for ad and Premium revenue doubles for new applicants, a rolling Shorts earnings floor begins, the channel activity test is updated, and every partner must accept updated terms by 31 January 2027.",
+     "/posts/ypp-bar-doubles-february-2027/"),
+    ("31 January 2027", "Deadline: accept the updated YPP terms — upcoming",
+     "Every existing partner must review and accept the updated monetization modules in YouTube Studio by this date. Missing it pauses earnings from the affected features from 1 February; status in YPP is not affected and there is no back-pay for the gap.",
+     "/posts/miss-the-31-january-2027-terms-deadline/"),
+    ("1 February 2027", "The new bar takes effect — upcoming",
+     "New applicants need 1,000 subscribers plus 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days. Existing partners keep their status. Shorts Creator Pool and Shorts Premium earnings require 10 million qualified Shorts views in the last 90 days, every month. Targeted Shorts ads (advertiser targets five or fewer channels) pay a direct 45% share.",
+     "/posts/under-10m-shorts-views-2027-plan/"),
+]
+
+def page_changelog():
+    title = "YPP Change Log — Every Verified YouTube Policy Change, Dated | Creator Money Wire"
+    desc = "A dated timeline of every verified YouTube Partner Program change that touches creator money: Jul 2025 rename, Aug 2026 announcement, Jan–Feb 2027 deadlines."
+    if len(desc) > 160: desc = desc[:157] + "..."
+    entries = "".join(
+        f'<div class="tl-item"><span class="tl-date">{d}</span><div class="tl-body"><h3>{t}</h3><p>{x}</p><p><a href="{u}">The Wire post →</a></p></div></div>'
+        for d, t, x, u in CHANGELOG)
+    body = f"""{header("/ypp-change-log/")}
+<main>
+<section class="wrap page-head">
+  <p class="crumb"><a href="/">Home</a> / Change Log</p>
+  <h1>The YPP change log</h1>
+  <p class="lede">Every verified change to the YouTube Partner Program that touches creator money, in date order — announced, in force, and still to come. Each entry links to the Wire post that works through it, and every fact traces to the official YouTube page named in that post’s source box. Entries marked “upcoming” are announced changes with a future effective date.</p>
+</section>
+<section class="wrap">
+  <div class="timeline">{entries}</div>
+  <aside class="source-box"><h2>Sources</h2><p>YouTube Help — “Changes to the YouTube Partner Program” (support.google.com/youtube/answer/12843009), YouTube’s announcement of 10 August 2026, YouTube Help — Shorts monetization policies (answer/12504220), and TeamYouTube’s July 2025 policy post. Facts checked on {CHECKED}.</p><p class="checked-line">When YouTube announces the next change, it lands here with its date — that is the whole point of a wire.</p></aside>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/ypp-change-log/", blog_schema()) + body
 
 def page_about():
     title = "About Creator Money Wire — The Wire Desk, Its Sources, Its Rules"
@@ -562,15 +747,17 @@ def main():
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("ypp-checker/index.html", page_checker(), "/ypp-checker/")
+    emit("ypp-change-log/index.html", page_changelog(), "/ypp-change-log/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
     write("favicon.svg", FAVICON)
     index = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"],
               "category": CATEGORIES[p["category"]], "url": f'/posts/{p["slug"]}/',
-              "date": PUBDATE} for p in POSTS]
+              "date": p.get("date", PUBDATE)} for p in POSTS]
     write("posts-index.json", json.dumps(index, indent=2) + "\n")
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{PUBDATE}</lastmod></url>\n' for u in urls)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NEWDATE}</lastmod></url>\n' for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
