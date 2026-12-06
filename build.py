@@ -531,6 +531,14 @@ def blog_schema():
             "publisher": {"@type": "Organization", "name": "Creator Money Wire", "url": BASE + "/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def website_schema():
+    data = {"@context": "https://schema.org", "@type": "WebSite",
+            "name": "Creator Money Wire",
+            "description": "What YouTube actually pays and what just changed \u2014 dated policy-change and RPM-reality reporting for small creators.",
+            "url": BASE + "/",
+            "publisher": {"@type": "Organization", "name": "Creator Money Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
 def article_schema(p):
     data = {"@context": "https://schema.org", "@type": "Article",
             "headline": p["title"], "description": p["dek"],
@@ -606,7 +614,7 @@ def page_home():
 {directory_section()}
 {footer()}
 """
-    extra = blog_schema() + '<script src="/assets/js/home.js" defer></script>\n'
+    extra = blog_schema() + website_schema() + '<script src="/assets/js/home.js" defer></script>\n'
     return head(title, desc, "/", extra) + body
 
 def page_post(p):
