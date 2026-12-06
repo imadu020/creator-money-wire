@@ -365,7 +365,9 @@ POSTS = [
 POST = {p["slug"]: p for p in POSTS}
 
 # ---------------------------------------------------------------- templates
-def head(title, desc, path, extra="", og_type="website"):
+def head(title, desc, path, extra="", og_type="website", noindex=False):
+    robots = "noindex, follow" if noindex else "index, follow"
+    canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -373,7 +375,7 @@ def head(title, desc, path, extra="", og_type="website"):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFV7QQ3KM8"></script>
@@ -383,13 +385,14 @@ function gtag(){{dataLayer.push(arguments);}}
 gtag('js', new Date());
 gtag('config', 'G-PFV7QQ3KM8');
 </script>
-<link rel="canonical" href="{BASE}{path}">
+{canon}
 <meta property="og:site_name" content="Creator Money Wire">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}{path}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{BASE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -822,7 +825,7 @@ def page_404():
 </main>
 {footer()}
 """
-    return head(title, desc, "/404.html") + body
+    return head(title, desc, "/404.html", noindex=True) + body
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#8E24AA"/><path d="M10 16 L24 48 L32 26 L40 48 L54 16" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
 """
