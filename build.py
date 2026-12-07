@@ -18,9 +18,10 @@ NEWDATE_HUMAN = "5 December 2026"
 INDEXNOW_KEY = "56109ef3a81dee17b79b2164b8802b81"
 ACCENT = "#8E24AA"
 
-LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
-        '<path d="M8 14 L24 50 L32 28 L40 50 L56 14" stroke="#fff" stroke-width="7" '
-        'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+LOGO = ('<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">'
+        '<circle cx="32" cy="32" r="27" fill="#ffffff"/>'
+        '<path d="M27 19 L49 32 L27 45 Z" fill="#8E24AA" stroke="#8E24AA" '
+        'stroke-width="3" stroke-linejoin="round"/></svg>')
 
 NAV = [("/", "Home"), ("/category/policy-changes/", "Policy Changes"),
        ("/category/earnings-maths/", "Earnings Maths"), ("/category/getting-paid/", "Getting Paid"),
@@ -394,7 +395,12 @@ gtag('config', 'G-PFV7QQ3KM8');
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -897,8 +903,10 @@ def page_404():
 """
     return head(title, desc, "/404.html", noindex=True) + body
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#8E24AA"/><path d="M10 16 L24 48 L32 26 L40 48 L54 16" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8E24AA"/><circle cx="32" cy="32" r="22" fill="#ffffff"/><path d="M28.5 21.5 L45.5 32 L28.5 42.5 Z" fill="#8E24AA" stroke="#8E24AA" stroke-width="3" stroke-linejoin="round"/></svg>
 """
+
+LOGO_SVG = FAVICON
 
 # ---------------------------------------------------------------- main
 def write(path, content):
@@ -924,6 +932,7 @@ def main():
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
     write("favicon.svg", FAVICON)
+    write("logo.svg", LOGO_SVG)
     index = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"],
               "category": CATEGORIES[p["category"]], "url": f'/posts/{p["slug"]}/',
               "date": p.get("date", PUBDATE)} for p in POSTS]
