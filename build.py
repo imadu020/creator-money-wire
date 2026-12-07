@@ -395,6 +395,9 @@ gtag('config', 'G-PFV7QQ3KM8');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>
 """
@@ -507,9 +510,19 @@ def directory_section():
 """
 
 
+CLOSING_BAND = """<section class="closing-band"><div class="wrap">
+  <p class="eyebrow on-deep">Creator Money Wire</p>
+  <h2>What YouTube actually pays. And what just changed.</h2>
+  <p>Every number on this Wire traces to an official YouTube source, named on the page, and every post carries the date its facts were checked. Check your own channel against the current rules before the next change lands.</p>
+  <a class="closing-cta" href="/ypp-checker/">Run the eligibility checker</a>
+  <p class="fine">YouTube\u2019s rules change often \u2014 always confirm on the official help pages linked in each post\u2019s source box. Not financial advice.</p>
+</div></section>
+"""
+
 def footer():
     return f"""<div class="ad-slot" data-slot="page-bottom"></div>
 {tools_section()}
+""" + CLOSING_BAND + f"""
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
@@ -605,21 +618,24 @@ def page_home():
   </div>
 </section>
 <section class="wrap">
+  <p class="eyebrow">Latest posts</p>
   <h2>Latest from the Wire</h2>
   <label class="search-label">Search posts
     <input type="search" id="post-search" placeholder="Try “Shorts”, “Pakistan”, “terms”…" autocomplete="off"></label>
   <div class="post-grid" id="post-grid">{cards}</div>
   <p class="muted" id="search-empty" hidden>No post matches that search yet. Try a shorter word.</p>
 </section>
-<section class="wrap">
+<section class="band-tint"><div class="wrap">
+  <p class="eyebrow">Key dates</p>
   <h2>The three deadlines that run 2027</h2>
   <div class="steps-grid">
     <div class="step"><span class="step-n">31 Jan</span><h3>Accept the new terms</h3><p>Every existing partner reviews and accepts the updated YPP modules in YouTube Studio — or earnings from the affected features pause. <a href="/posts/accept-new-ypp-terms-by-31-january-2027/">The clicks →</a></p></div>
     <div class="step"><span class="step-n">1 Feb</span><h3>The bar doubles</h3><p>New applicants need 1,000 subscribers plus 8,000 watch hours or 20 million Shorts views. Existing partners keep their status. <a href="/posts/ypp-bar-doubles-february-2027/">The explainer →</a></p></div>
     <div class="step"><span class="step-n">90 days</span><h3>The Shorts floor rolls</h3><p>Shorts pay from the Creator Pool only in months where you hold 10 million qualified Shorts views across the last 90 days. <a href="/posts/under-10m-shorts-views-2027-plan/">The plan →</a></p></div>
   </div>
-</section>
+</div></section>
 <section class="wrap">
+  <p class="eyebrow">Tools</p>
   <h2>Check yourself against the rules</h2>
   <div class="steps-grid">
     <div class="step"><span class="step-n">Tool</span><h3>Am I still eligible?</h3><p>Enter your subscribers, watch hours and Shorts views and see your verdict under today’s YPP rules <em>and</em> under the 1 February 2027 rules — including the Shorts earnings floor for existing partners. <a href="/ypp-checker/">Run the checker →</a></p></div>
@@ -627,6 +643,7 @@ def page_home():
   </div>
 </section>
 <section class="wrap">
+  <p class="eyebrow">How it works</p>
   <h2>How the Wire works</h2>
   <ul class="notes">
     <li><strong>Official sources only.</strong> Every post ends with a source box naming the YouTube help or announcement page behind its facts.</li>
