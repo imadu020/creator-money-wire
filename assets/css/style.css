@@ -34,8 +34,16 @@ p, li { font-size: 1rem; }
 .search-label { display: block; font-weight: 600; margin: 10px 0 16px; }
 .search-label input { display: block; width: 100%; margin-top: 6px; padding: 11px 13px; font-size: 1rem; border: 2px solid #8E24AA; border-radius: 9px; }
 .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 8px 0 26px; }
-.post-card { display: flex; flex-direction: column; gap: 7px; border: 1.5px solid #e3d8e8; border-top: 5px solid #8E24AA; border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; background: #fff; }
+.post-card { display: flex; flex-direction: column; gap: 7px; border: 1.5px solid #e3d8e8; border-top: 5px solid #8E24AA; border-radius: 10px; padding: 16px; color: inherit; background: #fff; }
 .post-card:hover { border-color: #8E24AA; }
+.post-link { display: flex; flex-direction: column; gap: 7px; flex: 1; text-decoration: none; color: inherit; }
+.hero-free { font-weight: 700; color: #8E24AA; font-size: 1.02rem; margin: 10px 0 0; }
+.save-btn { align-self: flex-start; margin-top: 8px; background: #fff; color: #8E24AA; border: 1.5px solid #8E24AA; border-radius: 7px; padding: 5px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+.save-btn:hover { background: #f6ecfa; }
+.save-btn.is-saved { background: #8E24AA; color: #fff; }
+.post-actions { margin: 2px 0 8px; }
+.post-actions .save-btn { margin-top: 0; }
+.post-grid .ad-slot { margin: 0; align-self: center; }
 .post-cat { color: #8E24AA; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .post-title { font-weight: 800; font-size: 1.08rem; line-height: 1.3; }
 .post-dek { color: #3c3642; font-size: 0.94rem; }

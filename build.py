@@ -25,7 +25,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
 NAV = [("/", "Home"), ("/category/policy-changes/", "Policy Changes"),
        ("/category/earnings-maths/", "Earnings Maths"), ("/category/getting-paid/", "Getting Paid"),
        ("/ypp-checker/", "Eligibility Checker"), ("/ypp-change-log/", "Change Log"),
-       ("/about/", "About")]
+       ("/saved/", "Saved"), ("/about/", "About")]
 
 CATEGORIES = {
     "policy-changes": "Policy Changes",
@@ -519,6 +519,7 @@ def footer():
 </footer>
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body>
 </html>
 """
@@ -549,12 +550,34 @@ def article_schema(p):
             "articleSection": CATEGORIES[p["category"]]}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def save_button(p):
+    title = p["title"].replace(chr(34), "&quot;")
+    return (f'<button type="button" class="save-btn" data-save-slug="{p["slug"]}" '
+            f'data-save-title="{title}" data-save-url="/posts/{p["slug"]}/" '
+            f'data-save-category="{CATEGORIES[p["category"]]}" aria-pressed="false">Save</button>')
+
 def post_card(p):
-    return (f'<a class="post-card" href="/posts/{p["slug"]}/" data-search="{(p["title"] + " " + p["dek"]).lower().replace(chr(34), "&quot;")}">'
+    return (f'<div class="post-card" data-search="{(p["title"] + " " + p["dek"]).lower().replace(chr(34), "&quot;")}">'
+            f'<a class="post-link" href="/posts/{p["slug"]}/">'
             f'<span class="post-cat">{CATEGORIES[p["category"]]}</span>'
             f'<span class="post-title">{p["title"]}</span>'
             f'<span class="post-dek">{p["dek"]}</span>'
-            f'<span class="post-meta">{p.get("date_human", PUBDATE_HUMAN)} · Checked {CHECKED}</span></a>')
+            f'<span class="post-meta">{p.get("date_human", PUBDATE_HUMAN)} · Checked {CHECKED}</span></a>'
+            f'{save_button(p)}</div>')
+
+def cards_with_ad(posts):
+    """Post cards with one in-content ad slot placed after the first 3 cards."""
+    cards = [post_card(p) for p in posts]
+    if len(cards) > 3:
+        cards.insert(3, '<div class="ad-slot" data-slot="in-content"></div>')
+    return "".join(cards)
+
+def inject_incontent(body):
+    """Insert the in-content ad slot after roughly the 2nd content block (paragraph)."""
+    parts = body.split("</p>", 2)
+    if len(parts) < 3:
+        return body
+    return parts[0] + "</p>" + parts[1] + '</p><div class="ad-slot" data-slot="in-content"></div>' + parts[2]
 
 def source_box(p):
     return (f'<aside class="source-box"><h2>Sources</h2><p>{p["source"]}</p>'
@@ -562,7 +585,7 @@ def source_box(p):
 
 # ---------------------------------------------------------------- pages
 def page_home():
-    cards = "".join(post_card(p) for p in POSTS)
+    cards = cards_with_ad(POSTS)
     title = "Creator Money Wire — What YouTube Actually Pays, and What Just Changed"
     desc = "Dated YouTube policy changes and honest earnings maths for small creators: the 2027 YPP doubling, the 10M Shorts floor, the Creator Pool split — sourced from YouTube’s own pages."
     if len(desc) > 160: desc = desc[:157] + "..."
@@ -573,6 +596,7 @@ def page_home():
     <p class="hero-kicker">The Wire desk · Policy changes &amp; earnings maths · No fake earnings claims, ever</p>
     <h1>What YouTube actually pays. <span class="hl">And what just changed.</span></h1>
     <p class="lede">YouTube is rewriting the money rules for small creators — a doubled entry bar, a rolling Shorts earnings floor, new terms with a hard deadline. Creator Money Wire reads YouTube’s official help and announcement pages so you don’t have to, dates everything, and shows its sources. Written for creators in Pakistan, India and the global South, where the RPM maths is hardest and the rumours are loudest.</p>
+    <p class="hero-free">{len(POSTS)} in-depth posts · free to read · no sign-up</p>
   </div>
   <div class="wrap countdown" aria-label="Deadline countdown">
     <p class="cd-label">Days left to accept the new YPP terms — deadline 31 January 2027</p>
@@ -608,6 +632,7 @@ def page_home():
     <li><strong>Official sources only.</strong> Every post ends with a source box naming the YouTube help or announcement page behind its facts.</li>
     <li><strong>Dated, always.</strong> Every post carries the date its facts were checked. Policy moves; our pages say when they last looked.</li>
     <li><strong>No earnings theatre.</strong> No dashboard screenshots, no “I made $X” claims, no invented RPM rate cards. Where YouTube publishes no number, we say so.</li>
+    <li><strong>One beat, covered fully.</strong> The Wire currently covers YouTube money only — other platforms’ pay rules are not covered yet.</li>
   </ul>
 </section>
 </main>
@@ -631,7 +656,8 @@ def page_post(p):
   <h1>{p["title"]}</h1>
   <p class="lede">{p["dek"]}</p>
   <p class="post-meta">By the Wire desk · Published {p.get("date_human", PUBDATE_HUMAN)} · Checked on {CHECKED}</p>
-  <div class="post-body">{p["body"]}</div>
+  <p class="post-actions">{save_button(p)}</p>
+  <div class="post-body">{inject_incontent(p["body"])}</div>
   {source_box(p)}
 </article>
 <section class="wrap">
@@ -646,7 +672,7 @@ def page_post(p):
 def page_category(slug):
     name = CATEGORIES[slug]
     posts = [p for p in POSTS if p["category"] == slug]
-    cards = "".join(post_card(p) for p in posts)
+    cards = cards_with_ad(posts)
     descs = {
         "policy-changes": "Every dated YouTube policy change that touches creator money — announced, quoted from the official page, and checked on a stated date.",
         "earnings-maths": "How the money is actually divided: pools, splits, floors and the arithmetic behind the numbers in your dashboard.",
@@ -797,6 +823,25 @@ def page_about():
 """
     return head(title, desc, "/about/") + body
 
+def page_saved():
+    title = "Saved Articles — Creator Money Wire"
+    desc = "Articles you saved on Creator Money Wire, kept in this browser on this device only. No account, nothing sent anywhere."
+    body = f"""{header("/saved/")}
+<main>
+<section class="wrap page-head">
+  <p class="crumb"><a href="/">Home</a> / Saved</p>
+  <h1>Saved articles</h1>
+  <p class="lede">Everything you have bookmarked with the Save button. Your list lives only in this browser, on this device — there is no account and nothing is sent anywhere, so it will not follow you to another phone or computer.</p>
+</section>
+<section class="wrap">
+  <div class="post-grid" id="saved-list"></div>
+  <noscript><p class="muted">Saved articles need JavaScript — the list is stored in your browser and rendered on this device.</p></noscript>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/saved/") + body
+
 def page_privacy():
     title = "Privacy — Creator Money Wire"
     desc = "Creator Money Wire collects no personal data: no accounts, no comments, no newsletter forms. The search and countdown run in your browser."
@@ -807,7 +852,7 @@ def page_privacy():
 </section>
 <section class="wrap">
   <h2>The short version</h2>
-  <p>Creator Money Wire is a static blog. It has no accounts, no comments, no sign-up forms and no contact forms. The post search and the deadline countdown run entirely in your browser — what you type in the search box is never stored or sent anywhere.</p>
+  <p>Creator Money Wire is a static blog. It has no accounts, no comments, no sign-up forms and no contact forms. The post search and the deadline countdown run entirely in your browser — what you type in the search box is never stored or sent anywhere. Articles you save with the Save button are stored only in this browser, on this device, and are never sent anywhere either.</p>
   <h2>What we do not collect</h2>
   <ul class="notes">
     <li>No names, email addresses or channel details — the site never asks for them.</li>
@@ -857,6 +902,7 @@ def main():
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
     emit("ypp-checker/index.html", page_checker(), "/ypp-checker/")
     emit("ypp-change-log/index.html", page_changelog(), "/ypp-change-log/")
+    emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
