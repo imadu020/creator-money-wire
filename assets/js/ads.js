@@ -1,11 +1,12 @@
 /* Creator Money Wire — ad loader. Adsterra wired 5 Dec 2026 (site 6255163).
    page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner
-   (below content). Empty slots remove themselves — nothing shows. */
+   (below content). Empty slots remove themselves — nothing shows.
+   Per-placement invoke keys wired 9 Dec 2026 (Adsterra harvest): Native 32674822 · Smartlink 32674823 · 300x250 32674824 · 728x90 32674825. */
 window.ADS_CONFIG = {
   slots: {
-    "page-top": "<script>atOptions={'key':'224d4fe0869e04e21bac511aa409a714','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/224d4fe0869e04e21bac511aa409a714/invoke.js\"></script>",
-    "page-bottom": "<script>atOptions={'key':'224d4fe0869e04e21bac511aa409a714','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/224d4fe0869e04e21bac511aa409a714/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/224d4fe0869e04e21bac511aa409a714/invoke.js\"></script><div id=\"container-224d4fe0869e04e21bac511aa409a714\"></div>",
-    "in-content": "<script>atOptions={'key':'224d4fe0869e04e21bac511aa409a714','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/224d4fe0869e04e21bac511aa409a714/invoke.js\"></script>"
+    "page-top": "<script>atOptions={'key':'2d21cc777c4625ea995a83382729f04e','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/2d21cc777c4625ea995a83382729f04e/invoke.js\"></script>",
+    "page-bottom": "<script>atOptions={'key':'45206a11081885959ae7447b03fe4da5','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/45206a11081885959ae7447b03fe4da5/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/224d4fe0869e04e21bac511aa409a714/invoke.js\"></script><div id=\"container-224d4fe0869e04e21bac511aa409a714\"></div>",
+    "in-content": "<script>atOptions={'key':'45206a11081885959ae7447b03fe4da5','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/45206a11081885959ae7447b03fe4da5/invoke.js\"></script>"
   }
 };
 (function () {
