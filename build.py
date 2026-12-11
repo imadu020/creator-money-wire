@@ -373,19 +373,43 @@ SEO_PAD_11DEC = " Sourced from YouTube's own help pages, with the checked-on dat
 def _seo_fix_11dec(title, desc, path):
     title = SEO_TITLES_11DEC.get(path, title)
     desc = SEO_DESCS_11DEC.get(path, desc)
-    desc = desc.replace("...", ".").strip()
+    desc = desc.strip()
+    if desc.endswith("..."):  # pre-truncated excerpt: drop partial last word, pad loop completes it
+        desc = desc[:-3].rsplit(" ", 1)[0].rstrip(" ,;:\u2014-") + "."
+    desc = desc.replace("...", ".")
+    _dangle = {"a","an","the","and","or","to","of","for","with","from","in","on","at","by","is","was","are","were","be","it","its","your","you"}
+    while desc.rstrip(".").rsplit(" ",1)[-1].lower() in _dangle or desc.rstrip(".").endswith(("’s","'s")):
+        desc = desc.rstrip(".").rsplit(" ",1)[0].rstrip(" ,;:\u2014-") + "."
     if len(desc) > 160:
         cut = desc[:158]
         desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
-    while len(desc) < 140:
-        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
-        if len(desc) > 160:
-            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    desc = desc.rstrip(".") + "."
+    for _extra in (SEO_PAD_11DEC, " Checked and dated on the page.",
+                   " Sources are linked on the page.", " Updated by the Wire desk.",
+                   " Dated and sourced.", " Dated."):
+        if len(desc) >= 140:
             break
+        if len(desc) + len(_extra) <= 160:  # never truncate a pad mid-sentence
+            desc = desc + _extra
     return title, desc
+
+# --- 11 Dec 2026 SEO/query pass: BreadcrumbList schema (matches visible Home crumb) ---
+def _crumb_schema(path, title):
+    if path == "/":
+        return ""
+    name = title.split(" | ")[0].split(" \u2014 ")[0].strip()
+    if path.startswith("/category/"):
+        slug = path.strip("/").split("/")[-1]
+        name = {"uae": "UAE"}.get(slug, slug.replace("-", " ").title())
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": name, "item": BASE + path}]}
+    return '<script type="application/ld+json">' + json.dumps(data) + '</script>\n'
 
 def head(title, desc, path, extra="", og_type="website", noindex=False):
     title, desc = _seo_fix_11dec(title, desc, path)
+    if path == "/saved/": noindex = True  # personal list, no search value
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -412,7 +436,13 @@ gtag('config', 'G-PFV7QQ3KM8');
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Creator Money Wire">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -424,7 +454,7 @@ gtag('config', 'G-PFV7QQ3KM8');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-{extra}</head>
+{_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
 def header(current):
@@ -579,7 +609,7 @@ def website_schema():
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def article_schema(p):
-    data = {"@context": "https://schema.org", "@type": "Article",
+    data = {"@context": "https://schema.org", "@type": "Article", "image": BASE + "/assets/og.png", "inLanguage": "en",
             "headline": p["title"], "description": p["dek"],
             "datePublished": p.get("date", PUBDATE), "dateModified": p.get("date", PUBDATE),
             "author": {"@type": "Organization", "name": "Creator Money Wire — the Wire desk", "url": BASE + "/about/"},
@@ -692,9 +722,11 @@ def page_home():
     return head(title, desc, "/", extra) + body
 
 def page_post(p):
-    others = "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"])
-    if not others:
-        others = "".join(post_card(o) for o in [q for q in POSTS if q["slug"] != p["slug"]][:2])
+    _same = [o for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"]]
+    _rest = [o for o in POSTS if o["slug"] != p["slug"] and o["category"] != p["category"]]
+    _i = [o["slug"] for o in POSTS].index(p["slug"])
+    _fill = (_rest[_i % len(_rest):] + _rest) if _rest else []
+    others = "".join(post_card(o) for o in (_same + _fill)[:3])
     title = f'{p["title"]} | Creator Money Wire'
     desc = p["dek"]
     if len(desc) > 160: desc = desc[:157] + "..."
@@ -963,7 +995,7 @@ def main():
               "category": CATEGORIES[p["category"]], "url": f'/posts/{p["slug"]}/',
               "date": p.get("date", PUBDATE)} for p in POSTS]
     write("posts-index.json", json.dumps(index, indent=2) + "\n")
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NEWDATE}</lastmod></url>\n' for u in urls)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
