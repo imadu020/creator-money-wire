@@ -122,6 +122,8 @@ p, li { font-size: 1rem; }
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+/* Mobile overflow guard (11 Dec): third-party ad content (native widget) can inject wider than the viewport (416px at 390) — contain it inside the slot with inner scroll; ad code/keys untouched, desktop unchanged. */
+@media (max-width:760px){.ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}.ad-slot iframe,.ad-slot img{max-width:100%}}
 
 /* === Design Elevation (kit) — #8E24AA as field; identity hex unchanged === */
 :root{--brand:#8E24AA;--brand-deep:#4A0E5E;--brand-ink:#6A1B7A;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line-c:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(74,14,94,.06),0 10px 30px -12px rgba(74,14,94,.18);--sh-2:0 2px 4px rgba(74,14,94,.08),0 24px 48px -16px rgba(74,14,94,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px}
