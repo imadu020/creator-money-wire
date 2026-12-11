@@ -366,7 +366,26 @@ POSTS = [
 POST = {p["slug"]: p for p in POSTS}
 
 # ---------------------------------------------------------------- templates
+# --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
+SEO_TITLES_11DEC = {'/': 'Creator Money Wire — YouTube Pay & Policy Changes', '/about/': 'About Creator Money Wire — Sources and Rules', '/ypp-change-log/': 'YPP Change Log — Dated YouTube Policy Changes', '/ypp-checker/': 'YPP Eligibility Checker: Now vs 1 Feb 2027', '/posts/accept-new-ypp-terms-by-31-january-2027/': 'Accept New YPP Terms by 31 January 2027', '/posts/adsense-pakistan-payment-thresholds-and-holds/': 'AdSense Pakistan: Thresholds, Holds, Timeline', '/posts/inauthentic-content-july-2025-what-gets-rejected/': 'Inauthentic Content (July 2025): What Is Rejected', '/posts/miss-the-31-january-2027-terms-deadline/': 'Miss the 31 Jan 2027 YPP Terms Deadline?', '/posts/pakistan-creators-no-500-subscriber-tier/': 'Pakistan Creators: No 500-Subscriber YPP Tier', '/posts/shorts-creator-pool-how-the-45-percent-splits/': 'Shorts Creator Pool: How the 45% Splits', '/posts/the-3-uploads-in-90-days-rule-explained/': 'The 3 Uploads in 90 Days YPP Rule Explained', '/posts/the-500-subscriber-myth-pakistan-fact-check/': '500 Subscribers Myth in Pakistan: Fact Check', '/posts/under-10m-shorts-views-2027-plan/': 'Under 10M Shorts Views? Your 2027 Plan', '/posts/ypp-bar-doubles-february-2027/': '1 Feb 2027: The YPP Bar Doubles, Explained'}
+SEO_DESCS_11DEC = {}
+SEO_PAD_11DEC = " Sourced from YouTube's own help pages, with the checked-on date printed here."
+def _seo_fix_11dec(title, desc, path):
+    title = SEO_TITLES_11DEC.get(path, title)
+    desc = SEO_DESCS_11DEC.get(path, desc)
+    desc = desc.replace("...", ".").strip()
+    if len(desc) > 160:
+        cut = desc[:158]
+        desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    while len(desc) < 140:
+        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
+        if len(desc) > 160:
+            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+            break
+    return title, desc
+
 def head(title, desc, path, extra="", og_type="website", noindex=False):
+    title, desc = _seo_fix_11dec(title, desc, path)
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -532,7 +551,7 @@ def footer():
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/ff4c7d62a99dcbcc9205cb182aa67156" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/policy-changes/">Policy Changes</a> · <a href="/category/earnings-maths/">Earnings Maths</a> · <a href="/category/getting-paid/">Getting Paid</a> · <a href="/ypp-checker/">Eligibility Checker</a> · <a href="/ypp-change-log/">Change Log</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
     <p class="foot-note">Facts checked on {CHECKED}. YouTube’s rules change often — always confirm on the official help pages linked in each post’s source box. Not financial advice.</p>
   </div>
 </footer>
@@ -598,9 +617,16 @@ def inject_incontent(body):
         return body
     return parts[0] + "</p>" + parts[1] + '</p><div class="ad-slot" data-slot="in-content"></div>' + parts[2]
 
+def _linkify_sources(s):
+    import re as _re
+    s = _re.sub(r"support\.google\.com/(youtube|adsense)/(answer|thread)/(\d+)",
+                r'<a href="https://support.google.com/\1/\2/\3" target="_blank" rel="noopener">support.google.com/\1/\2/\3</a>', s)
+    s = _re.sub(r"\(answer/(\d+)\)",
+                r'(<a href="https://support.google.com/youtube/answer/\1" target="_blank" rel="noopener">answer/\1</a>)', s)
+    return s
+
 def source_box(p):
-    return (f'<aside class="source-box"><h2>Sources</h2><p>{p["source"]}</p>'
-            f'<p class="checked-line">Checked on {CHECKED} by the Wire desk. If YouTube has updated a page since, the official page wins — tell us and we will correct the post.</p></aside>')
+    return (f'<aside class="source-box"><h2>Sources</h2><p>{_linkify_sources(p["source"])}</p>'             f'<p class="checked-line">Checked on {CHECKED} by the Wire desk. If YouTube has updated a page since, the official page wins — tell us and we will correct the post.</p></aside>')
 
 # ---------------------------------------------------------------- pages
 def page_home():
