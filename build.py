@@ -452,8 +452,8 @@ gtag('config', 'G-PFV7QQ3KM8');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261216b7">
 {_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
@@ -467,7 +467,6 @@ def header(current):
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 def tools_section():
@@ -575,9 +574,10 @@ CLOSING_BAND = """<section class="closing-band"><div class="wrap">
 """
 
 def footer():
-    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
+    return f"""<div class="ad-slot" data-slot="native"></div>
+<div class="ad-slot" data-slot="page-bottom"></div>
 {tools_section()}
-""" + CLOSING_BAND + f"""
+""" + '<div class="ad-slot leader-slot" data-slot="page-top"></div>\n' + CLOSING_BAND + f"""
 <footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Creator Money Wire</strong> — what YouTube actually pays, and what just changed. Written by the Wire desk from YouTube’s own help and announcement pages. No fake earnings claims, no borrowed screenshots: every number here traces to an official source, named on the page.</p>
@@ -586,7 +586,7 @@ def footer():
   </div>
 </footer>
 <script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=20261216b7" defer></script>
 <script src="/assets/js/saved.js" defer></script>
 </body>
 </html>
