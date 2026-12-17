@@ -435,26 +435,24 @@ gtag('config', 'G-PFV7QQ3KM8');
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}{path}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Creator Money Wire">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="theme-color" content="{ACCENT}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261216b7">
-{_crumb_schema(path, title) if not noindex else ""}{extra}</head>
+{_crumb_schema(path, title) if not noindex else ""}<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Creator Money Wire","url":"https://creator-money-wire.pages.dev/","publisher":{{"@type":"Organization","name":"Creator Money Wire","logo":{{"@type":"ImageObject","url":"https://creator-money-wire.pages.dev/logo.png"}}}}}}</script>\n{extra}</head>
 """
 
 def header(current):
@@ -609,7 +607,7 @@ def website_schema():
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def article_schema(p):
-    data = {"@context": "https://schema.org", "@type": "Article", "image": BASE + "/assets/og.png", "inLanguage": "en",
+    data = {"@context": "https://schema.org", "@type": "Article", "image": BASE + "/og-image.png", "inLanguage": "en",
             "headline": p["title"], "description": p["dek"],
             "datePublished": p.get("date", PUBDATE), "dateModified": p.get("date", PUBDATE),
             "author": {"@type": "Organization", "name": "Creator Money Wire — the Wire desk", "url": BASE + "/about/"},
@@ -702,6 +700,7 @@ def page_home():
   <div class="steps-grid">
     <div class="step"><span class="step-n">Tool</span><h3>Am I still eligible?</h3><p>Enter your subscribers, watch hours and Shorts views and see your verdict under today’s YPP rules <em>and</em> under the 1 February 2027 rules — including the Shorts earnings floor for existing partners. <a href="/ypp-checker/">Run the checker →</a></p></div>
     <div class="step"><span class="step-n">Log</span><h3>Every change, dated</h3><p>The YPP change log: every verified policy change that touches creator money, on one timeline — from the July 2025 inauthentic-content rename to the February 2027 bar. <a href="/ypp-change-log/">Read the change log →</a></p></div>
+    <div class="step"><span class="step-n">Maths</span><h3>Do views before monetization get paid?</h3><p>No back-pay, ever — run your own view count through the checker and see what the same views earn after you join. <a href="/do-views-before-monetization-get-paid/">Run the numbers →</a></p></div>
   </div>
 </section>
 <section class="wrap">
@@ -714,11 +713,11 @@ def page_home():
     <li><strong>One beat, covered fully.</strong> The Wire currently covers YouTube money only — other platforms’ pay rules are not covered yet.</li>
   </ul>
 </section>
-</main>
+{qa10_home()}</main>
 {directory_section()}
 {footer()}
 """
-    extra = blog_schema() + website_schema() + '<script src="/assets/js/home.js" defer></script>\n'
+    extra = blog_schema() + website_schema() + _faq_schema(HOME_FAQ) + '<script src="/assets/js/home.js" defer></script>\n'
     return head(title, desc, "/", extra) + body
 
 def page_post(p):
@@ -964,9 +963,138 @@ def page_404():
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8E24AA"/><circle cx="32" cy="32" r="22" fill="#ffffff"/><path d="M28.5 21.5 L45.5 32 L28.5 42.5 Z" fill="#8E24AA" stroke="#8E24AA" stroke-width="3" stroke-linejoin="round"/></svg>
 """
 
-LOGO_SVG = FAVICON
+LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ea843"/><stop offset="1" stop-color="#1c4d1f"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#g)"/><ellipse cx="115" cy="-50" rx="270" ry="230" fill="#ffffff" opacity="0.14"/><text x="256" y="300" font-family="Arial,Helvetica,sans-serif" font-size="287" font-weight="700" fill="#ffffff" text-anchor="middle">C</text><circle cx="389" cy="389" r="87" fill="#ffffff"/><circle cx="389" cy="389" r="34" fill="#2e7d32"/></svg>'
 
 # ---------------------------------------------------------------- main
+
+# --- 17 Dec 2026 fleet-push slot 30/71: question pages integrated into generator ---
+QA10_STYLE = ("<style>.qa10{max-width:860px;margin:2.5rem auto;padding:1.4rem 1.2rem;"
+ "border:1px solid rgba(127,127,127,.35);border-radius:16px;box-sizing:border-box}"
+ ".qa10 *{box-sizing:border-box}.qa10 h2{margin-top:0}.qa10 h3{margin:1.1rem 0 .3rem}"
+ ".qa10 p,.qa10 li{line-height:1.65}.qa10 .tbl{overflow-x:auto}"
+ ".qa10 table{border-collapse:collapse;width:100%}"
+ ".qa10 th,.qa10 td{border:1px solid rgba(127,127,127,.35);padding:.5rem;text-align:left}"
+ ".qa10 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}"
+ ".qa10 .links a{border:1px solid currentColor;border-radius:999px;padding:.35rem .8rem;text-decoration:none}"
+ ".qa10 .trust{font-weight:600;margin-top:1rem}"
+ ".bp-calc label{display:block;margin:.8rem 0 .3rem;font-weight:600}"
+ ".bp-calc input,.bp-calc select{width:100%;max-width:420px;padding:.6rem;font-size:1rem;box-sizing:border-box}"
+ ".bp-out{font-size:1.15rem;margin:1rem 0}.bp-zero{font-size:2rem;font-weight:700}</style>\n")
+
+def _faq_schema(pairs):
+    data={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in pairs]}
+    return '<script type="application/ld+json">'+json.dumps(data)+'</script>\n'
+
+HOME_FAQ=[("How much does YouTube pay per 1,000 views?",
+  "There is no fixed rate. Earnings equal views divided by 1,000, multiplied by your channel RPM, which varies by country, niche, season and format."),
+ ("How much do YouTube Shorts pay per million views?",
+  "Shorts revenue is pooled and creators keep 45% of their allocated share, so per-view pay is much lower than long-form and varies month to month. Published estimates put most niches at about $70 to $200 per million Shorts views."),
+ ("How many subscribers and watch hours do I need to make money on YouTube?",
+  "Currently 1,000 subscribers plus 4,000 watch hours or 10 million Shorts views; the bar doubles for new applicants from 1 February 2027. Our checker applies both rule sets."),
+ ("Do views before monetisation get paid later?",
+  "No. Views earned before you join the YouTube Partner Program are not paid retroactively. Revenue sharing starts when you are accepted.")]
+
+def qa10_home():
+    return (QA10_STYLE+'<section class="qa10" aria-label="Answer in 10 seconds"><h2>Answer in 10 seconds</h2>'
+     '<h3>How much does YouTube pay per 1,000 views?</h3><p>'+HOME_FAQ[0][1]+'</p>'
+     '<h3>How much do YouTube Shorts pay per million views?</h3><p>'+HOME_FAQ[1][1]+'</p>'
+     '<h3>How many subscribers and watch hours do I need to make money on YouTube?</h3><p>'+HOME_FAQ[2][1]+'</p>'
+     '<h3>Do views before monetisation get paid later?</h3><p>'+HOME_FAQ[3][1]+'</p>'
+     '<div class="links"><a href="/how-much-does-youtube-pay-per-1000-views/">YouTube pay per 1,000 views — honest maths</a>'
+     '<a href="/do-views-before-monetization-get-paid/">Do views before monetization get paid?</a>'
+     '<a href="/ypp-checker/">YPP eligibility checker</a><a href="/ypp-change-log/">YPP change log</a>'
+     '<a href="/category/earnings-maths/">Earnings Maths</a></div>'
+     '<p class="trust">Free to read · No sign-up · Every number dated and sourced</p></section>\n')
+
+RPM_BODY = '<p><a href="/">Home</a> &rsaquo; How much does YouTube pay per 1,000 views?</p><h1>How much does YouTube pay per 1,000 views?</h1><p>There is no rate card. YouTube does not pay a fixed amount per 1,000 views, and any site quoting one number for everyone is guessing. What creators actually earn is RPM — revenue per 1,000 views — and it moves with audience country, niche, season, video length and ad demand.</p><h2>The formula</h2><p><strong>Earnings ≈ (views ÷ 1,000) × your RPM.</strong> RPM is shown in YouTube Studio after you are monetised; before that, nobody — including us — can know yours. Arithmetic only, to show scale: at an RPM of $1, 100,000 views earn about $100; at $5, about $500; at $20, about $2,000. Those are illustrations of the formula, not promised rates.</p><h2>Why two channels earn wildly different amounts</h2><ul><li><strong>Audience country</strong> — advertisers pay more to reach some markets than others.</li><li><strong>Niche</strong> — finance and business ads bid higher than entertainment.</li><li><strong>Season</strong> — advertiser budgets peak late in the year.</li><li><strong>Format</strong> — long videos can carry more ads; Shorts revenue is pooled.</li></ul><h2>Shorts pay differently</h2><p>Shorts ad revenue goes into a Creator Pool; creators keep 45% of the pool share allocated by engaged views. That is why Shorts RPM is far lower per view than long-form, and why “per million Shorts views” answers online vary so much. Check whether you qualify at all with our <a href="/do-views-before-monetization-get-paid/">Do views before monetization get paid?</a><a href="/ypp-checker/">YPP eligibility checker</a>, including the rules changing on 1 February 2027.</p><h2>What published studies measured (estimates, not a rate card)</h2>\n<p>YouTube publishes no per-view rate. The most careful public dataset we found is AIR Media-Tech\'s: verified RPM from 300 partner channels (May 2025 to May 2026) put the <strong>median long-form RPM at about $2.30 per 1,000 views</strong> — roughly <strong>$2,300 per million long-form views</strong> for the median channel in that sample, with niche medians from about $330 (Kids &amp; Teens) to about $10,220 (Education &amp; Science) per million. Its Shorts study of 274 channels (updated September 2026) put most niches at <strong>$0.07 to $0.20 per 1,000 Shorts views</strong> — about <strong>$70 to $200 per million Shorts views</strong>. These are third-party estimates from one network\'s clients, not YouTube rates and not a promise: half the channels measured did worse than the median, and audience country moves the number a lot. Checked 17 December 2026.</p>\n<h2>Questions, answered</h2><h3>How much does YouTube pay per 1,000 views?</h3><p>There is no fixed rate. Earnings equal views divided by 1,000, multiplied by your channel RPM, which varies by country, niche, season and format.</p><h3>How much do YouTube Shorts pay per million views?</h3><p>Shorts revenue is pooled and creators keep 45% of their allocated share, so per-view pay is much lower than long-form and varies month to month. No single per-million figure is honest.</p><h3>How many subscribers and watch hours do I need to make money on YouTube?</h3><p>Currently 1,000 subscribers plus 4,000 watch hours or 10 million Shorts views; the bar doubles for new applicants from 1 February 2027. Our checker applies both rule sets.</p><h3>Do views before monetisation get paid later?</h3><p>No. Views earned before you join the YouTube Partner Program are not paid retroactively.</p><div class="links"><a href="/do-views-before-monetization-get-paid/">Do views before monetization get paid?</a><a href="/ypp-checker/">YPP eligibility checker</a><a href="/ypp-change-log/">YPP change log</a><a href="/category/earnings-maths/">Browse the Wire</a></div>'
+
+def page_rpm():
+    title="How Much Does YouTube Pay per 1,000 Views? The Honest Maths"
+    desc="There is no fixed YouTube rate per 1,000 views. RPM varies by country, niche, season and format — here is the formula and labelled examples."
+    art={"@context":"https://schema.org","@type":"Article","headline":"How much does YouTube pay per 1,000 views?",
+         "description":desc,"datePublished":"2026-12-12","dateModified":"2026-12-17",
+         "author":{"@type":"Organization","name":"Creator Money Wire — the Wire desk","url":BASE+"/about/"},
+         "publisher":{"@type":"Organization","name":"Creator Money Wire","url":BASE+"/"},
+         "mainEntityOfPage":BASE+"/how-much-does-youtube-pay-per-1000-views/"}
+    extra=QA10_STYLE+'<script type="application/ld+json">'+json.dumps(art)+'</script>\n'+_faq_schema(HOME_FAQ)
+    body=header("")+'<main><article class="wrap post qa10">'+inject_incontent(RPM_BODY)+'</article></main>\n'+footer()
+    return head(title,desc,"/how-much-does-youtube-pay-per-1000-views/",extra,og_type="article")+body
+
+BACKPAY_FAQ=[("Do views before monetization get paid later?",
+  "No. YouTube does not back-pay views from before you joined the YouTube Partner Program. Revenue sharing starts on acceptance; earlier views earn $0."),
+ ("Do old videos earn money after I join the Partner Program?",
+  "Yes — new views on old videos earn once the video is monetised and your channel is in the program. Only the views that happened before acceptance are unpaid."),
+ ("Why did ads show on my video before I was monetized?",
+  "YouTube can run ads on videos from channels outside the Partner Program without sharing that revenue. Seeing an ad does not mean money is being held for you."),
+ ("Do pre-monetization views count toward eligibility?",
+  "Yes. Qualified watch hours and Shorts views count toward the entry thresholds even though they do not pay. That is the one job those views do.")]
+
+def page_backpay():
+    title="Do Views Before Monetization Get Paid? No Back-Pay, Explained"
+    desc="No — YouTube never back-pays views from before you joined the Partner Program. See what your pre-monetization views are worth ($0) and what the same views earn after."
+    app={"@context":"https://schema.org","@type":"WebApplication","name":"Views Before Monetization Checker",
+         "url":BASE+"/do-views-before-monetization-get-paid/","applicationCategory":"FinanceApplication",
+         "operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    extra=QA10_STYLE+'<script type="application/ld+json">'+json.dumps(app)+'</script>\n'+_faq_schema(BACKPAY_FAQ)
+    faq="".join("<h3>"+q+"</h3><p>"+a+"</p>" for q,a in BACKPAY_FAQ)
+    body=header("")+"""<main><article class="wrap post qa10">
+<p class="crumb"><a href="/">Home</a> › Do views before monetization get paid?</p>
+<h1>Do views before monetization get paid?</h1>
+<p><strong>Short answer: no.</strong> Views your videos earned before you joined the YouTube Partner Program are never paid retroactively — not when you are accepted, not later, not on request. Revenue sharing starts on the day you are accepted and accept the monetization modules. Everything before that line pays exactly $0, however viral it was.</p>
+<h2>Check your own numbers</h2>
+<div class="bp-calc">
+<label for="bp-views">Views before monetization</label>
+<input id="bp-views" type="number" min="0" step="1000" value="1000000">
+<label for="bp-format">Format</label>
+<select id="bp-format"><option value="long">Long-form videos</option><option value="shorts">Shorts</option></select>
+<label for="bp-rpm">Assumed RPM after monetization (US$ per 1,000 views, estimate)</label>
+<input id="bp-rpm" type="number" min="0" step="0.01" value="2.30">
+<p class="bp-out">Back-pay for those views: <span class="bp-zero">$0</span></p>
+<p class="bp-out" id="bp-after" aria-live="polite"></p>
+<p class="bp-out" id="bp-hundred" aria-live="polite"></p>
+<button type="button" id="bp-copy">Copy my result</button>
+<p id="bp-copied" aria-live="polite"></p>
+</div>
+<p>The default RPMs are labelled estimates, not YouTube rates: about $2.30 is the median long-form RPM in AIR Media-Tech's 300-channel study (May 2025–May 2026); Shorts default to $0.07, the low end of its $0.07–$0.20 range for most niches. Your real RPM depends on audience country, niche and season — see <a href="/how-much-does-youtube-pay-per-1000-views/">how much YouTube pays per 1,000 views</a>. The calculator runs on your device; nothing is sent anywhere.</p>
+<div class="ad-slot" data-slot="in-content"></div>
+<h2>The same views, before vs after (estimates)</h2>
+<div class="tbl"><table>
+<tr><th>Views</th><th>Before monetization</th><th>After, long-form at $2.30 RPM</th><th>After, Shorts at $0.07–$0.20 RPM</th></tr>
+<tr><td>100,000</td><td>$0</td><td>about $230</td><td>about $7–$20</td></tr>
+<tr><td>1,000,000</td><td>$0</td><td>about $2,300</td><td>about $70–$200</td></tr>
+<tr><td>10,000,000</td><td>$0</td><td>about $23,000</td><td>about $700–$2,000</td></tr>
+</table></div>
+<h2>Why there is no back-pay</h2>
+<p>Partner Program pay is a share of revenue from ads and Premium viewing <em>while you are a partner</em>. Before acceptance there is no revenue-share agreement covering your channel, so there is nothing to settle later. YouTube may still show ads on non-partner videos — that money is not held in an account with your name on it, and joining does not release it.</p>
+<h2>What pre-monetization views do count for</h2>
+<p>They count toward getting in: qualified public watch hours (4,000 in 12 months today) or qualified Shorts views (10 million in 90 days today), alongside 1,000 subscribers. From 1 February 2027 new applicants need double — 8,000 hours or 20 million Shorts views — so views banked now are worth more as eligibility than they will ever be as back-pay. Check where you stand with the <a href="/ypp-checker/">YPP eligibility checker</a>, and read <a href="/posts/ypp-bar-doubles-february-2027/">what doubles on 1 February 2027</a>.</p>
+<h2>Old videos after you join</h2>
+<p>Your back catalogue is not dead money. Once accepted, switch monetization on for eligible old videos: every <em>new</em> view from then on earns at your RPM. A video that did a million views before you joined and a thousand after pays only on the thousand — which is why evergreen videos, not one viral spike, are what pay small creators.</p>
+<h2>Questions, answered</h2>
+""" + faq + """<div class="links"><a href="/ypp-checker/">YPP eligibility checker</a><a href="/how-much-does-youtube-pay-per-1000-views/">YouTube pay per 1,000 views</a><a href="/ypp-change-log/">YPP change log</a></div>
+<aside class="source-box"><h2>Sources</h2><p>YouTube Help — “Changes to the YouTube Partner Program” (support.google.com/youtube/answer/12843009) and “YouTube Shorts monetization policies” (answer/12504220), read 4 December 2026; RPM estimate ranges from AIR Media-Tech's published channel studies as reported December 2026, labelled estimates above. Checked 17 December 2026. If YouTube has updated a page since, the official page wins.</p></aside>
+</article></main>
+<script>
+function calcBackpay(views,rpm){views=Math.max(0,+views||0);rpm=Math.max(0,+rpm||0);
+ return {backpay:0,after:views/1000*rpm,toHundred:rpm>0?Math.ceil(100/rpm*1000):null};}
+(function(){var v=document.getElementById('bp-views'),f=document.getElementById('bp-format'),
+r=document.getElementById('bp-rpm'),a=document.getElementById('bp-after'),h=document.getElementById('bp-hundred');
+function money(x){return '$'+x.toLocaleString('en-US',{maximumFractionDigits:2});}
+function run(){var res=calcBackpay(v.value,r.value);
+ a.textContent='The same '+ (+v.value||0).toLocaleString('en-US') +' views after monetization: about '+money(res.after)+' (estimate at your RPM).';
+ h.textContent=res.toHundred?('Views needed to earn your first $100 at that RPM: about '+res.toHundred.toLocaleString('en-US')+'.'):'Enter an RPM above 0 to see the $100 line.';}
+f.addEventListener('change',function(){r.value=f.value==='shorts'?'0.07':'2.30';run();});
+[v,r].forEach(function(el){el.addEventListener('input',run);});run();
+document.getElementById('bp-copy').addEventListener('click',function(){
+ var res=calcBackpay(v.value,r.value);
+ var txt='Views before monetization: '+(+v.value||0).toLocaleString('en-US')+' — back-pay $0. Same views after monetization at $'+r.value+' RPM: about '+money(res.after)+' (estimate). https://creator-money-wire.pages.dev/do-views-before-monetization-get-paid/';
+ if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){document.getElementById('bp-copied').textContent='Copied.';});}
+});})();
+</script>
+""" + footer()
+    return head(title,desc,"/do-views-before-monetization-get-paid/",extra,og_type="article")+body
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -984,6 +1112,8 @@ def main():
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
     emit("ypp-checker/index.html", page_checker(), "/ypp-checker/")
+    emit("how-much-does-youtube-pay-per-1000-views/index.html", page_rpm(), "/how-much-does-youtube-pay-per-1000-views/")
+    emit("do-views-before-monetization-get-paid/index.html", page_backpay(), "/do-views-before-monetization-get-paid/")
     emit("ypp-change-log/index.html", page_changelog(), "/ypp-change-log/")
     emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
@@ -995,7 +1125,7 @@ def main():
               "category": CATEGORIES[p["category"]], "url": f'/posts/{p["slug"]}/',
               "date": p.get("date", PUBDATE)} for p in POSTS]
     write("posts-index.json", json.dumps(index, indent=2) + "\n")
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{"2026-12-17" if u in ("/","/how-much-does-youtube-pay-per-1000-views/","/do-views-before-monetization-get-paid/") else "2026-12-11"}</lastmod></url>\n' for u in urls if u != "/saved/")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
